@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Activity, FlaskConical, Home, Mail, Menu, TerminalSquare, UserRound, Volume2, VolumeX, X } from 'lucide-react';
+import { FlaskConical, FolderKanban, Home, Mail, Menu, TerminalSquare, Volume2, VolumeX, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { BootSequence } from '../components/BootSequence';
@@ -13,21 +13,24 @@ import type { ContentItem, ContentType, PageData, SiteSettings } from '../types'
 const nav = [
   ['/', 'Home'],
   ['/about', 'About'],
-  ['/research', 'Research'],
   ['/projects', 'Projects'],
-  ['/publications', 'Publications'],
+  ['/research', 'Research'],
+  ['/skills', 'Skills'],
   ['/leadership', 'Leadership'],
-  ['/activities', 'Activities'],
-  ['/events', 'Events'],
-  ['/blog', 'Logs'],
   ['/contact', 'Contact']
+] as const;
+
+const drawerExtraNav = [
+  ['/publications', 'Presentations'],
+  ['/awards', 'Achievements'],
+  ['/blog', 'Writing'],
+  ['/activities', 'Activities']
 ] as const;
 
 const mobileNav = [
   ['/', 'Home', Home],
-  ['/about', 'About', UserRound],
+  ['/projects', 'Projects', FolderKanban],
   ['/research', 'Research', FlaskConical],
-  ['/activities', 'Activity', Activity],
   ['/contact', 'Contact', Mail]
 ] as const;
 
@@ -87,16 +90,18 @@ export function PublicLayout() {
     <div className="ambient-grid" />
     <BootSequence />
     <header className="topbar topbar--refined">
-      <NavLink to="/" className="brand"><span>N//</span><div><b>{settings.siteName}</b><small>{settings.tagline}</small></div></NavLink>
-      <nav className={menuOpen ? 'main-nav open' : 'main-nav'}>
+      <NavLink to="/" className="brand"><span>N//</span><div><b>{settings.siteName}</b><small>{settings.heroSubtitle || settings.tagline}</small></div></NavLink>
+      <nav className={menuOpen ? 'main-nav open' : 'main-nav'} aria-label="Main navigation">
         {nav.map(([to, label]) => <NavLink key={to} to={to} end={to === '/'} onClick={() => setMenuOpen(false)}>{label}</NavLink>)}
+        {drawerExtraNav.map(([to, label]) => <NavLink key={to} to={to} className="mobile-drawer-only" onClick={() => setMenuOpen(false)}>{label}</NavLink>)}
       </nav>
       <div className="top-actions">
         <button className="icon-button" onClick={toggleSound} aria-label="Toggle sound">{soundEnabled ? <Volume2 size={17} /> : <VolumeX size={17} />}</button>
-        <button className="topbar-terminal" onClick={openTerminal}><TerminalSquare size={16} /> Open Terminal</button>
-        <button className="menu-button" onClick={() => setMenuOpen((value) => !value)} aria-label="Toggle menu">{menuOpen ? <X /> : <Menu />}</button>
+        <button className="topbar-terminal" onClick={openTerminal}><TerminalSquare size={16} /> Terminal</button>
+        <button className="menu-button" onClick={() => setMenuOpen((value) => !value)} aria-label="Toggle menu" aria-expanded={menuOpen}>{menuOpen ? <X size={19} /> : <Menu size={19} />}</button>
       </div>
     </header>
+    {menuOpen && <button type="button" className="nav-drawer-backdrop" aria-label="Close navigation menu" onClick={() => setMenuOpen(false)} />}
     <ExperienceDock />
     <main id="main-content">
       <AnimatePresence mode="wait">

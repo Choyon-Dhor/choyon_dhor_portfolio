@@ -1,4 +1,4 @@
-﻿import { lazy, Suspense } from 'react';
+import { lazy, Suspense } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 
 const AdminLayout = lazy(() => import('./layouts/AdminLayout').then((m) => ({ default: m.AdminLayout })));
@@ -32,13 +32,13 @@ export default function App() {
       <Route path="about" element={<AboutPage />} />
       <Route path="research" element={<ResearchHubPage />} />
       <Route path="research/:slug" element={<DetailPage type="research" backPath="/research" />} />
-      <Route path="projects" element={<CollectionPage type="project" pageSlug="projects" title="Project Garage" detailBase="/projects" />} />
+      <Route path="projects" element={<CollectionPage type="project" pageSlug="projects" title="Projects" detailBase="/projects" />} />
       <Route path="projects/:slug" element={<DetailPage type="project" backPath="/projects" />} />
-      <Route path="publications" element={<CollectionPage type="publication" pageSlug="publications" title="Publication Archive" detailBase="/publications" />} />
+      <Route path="publications" element={<CollectionPage type="publication" pageSlug="publications" title="Research & Presentations" detailBase="/publications" />} />
       <Route path="publications/:slug" element={<DetailPage type="publication" backPath="/publications" />} />
-      <Route path="awards" element={<CollectionPage type="achievement" pageSlug="awards" title="Achievement Vault" detailBase="/awards" />} />
+      <Route path="awards" element={<CollectionPage type="achievement" pageSlug="awards" title="Education & Achievements" detailBase="/awards" />} />
       <Route path="awards/:slug" element={<DetailPage type="achievement" backPath="/awards" />} />
-      <Route path="skills" element={<CollectionPage type="skill" pageSlug="skills" title="Capability Evidence" detailBase="/skills" />} />
+      <Route path="skills" element={<CollectionPage type="skill" pageSlug="skills" title="Technical Skills" detailBase="/skills" />} />
       <Route path="skills/:slug" element={<DetailPage type="skill" backPath="/skills" />} />
       <Route path="education" element={<CollectionPage type="education" pageSlug="education" title="Academic Archive" detailBase="/education" />} />
       <Route path="education/:slug" element={<DetailPage type="education" backPath="/education" />} />

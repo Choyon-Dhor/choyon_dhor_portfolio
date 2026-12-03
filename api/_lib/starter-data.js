@@ -1,37 +1,37 @@
 export const initialSiteSettings = {
   "key": "primary",
   "siteName": "CHOYON//NEXUS",
-  "tagline": "Researching Intelligence. Engineering Impact.",
+  "tagline": "COMPUTER SCIENCE & ENGINEERING",
   "heroTitle": "Choyon Dhor",
-  "heroSubtitle": "AI and Machine Learning Research Aspirant",
-  "heroSecondaryTitle": "Researcher � Developer � Community Builder",
-  "heroDescription": "Final-year CSE undergraduate building research-driven systems across AI, energy, software and community impact.",
-  "currentFocus": "Balancing research, project development, academic excellence and community contribution.",
-  "availabilityStatus": "Open to research collaboration and graduate opportunities",
+  "heroSubtitle": "AI/ML & Software Developer",
+  "heroSecondaryTitle": "AI/ML Engineering · Software Engineering · Full-Stack Development · Applied Research",
+  "heroDescription": "I build practical software and explore machine learning through hands-on projects and research-oriented work. My interests include applied AI, full-stack development and data-driven solutions to real-world problems.",
+  "currentFocus": "Looking for early-career opportunities in AI/ML engineering, software engineering and full-stack development while continuing to explore applied research.",
+  "availabilityStatus": "Open to AI/ML, Software & Full-Stack roles and research opportunities",
   "location": "Sylhet, Bangladesh",
   "email": "choyondhorshu@gmail.com",
-  "availability": "Available for meaningful collaboration",
-  "profileImage": "",
-  "profileImageAlt": "",
-  "profileImageCaption": "",
+  "availability": "Open to internships, junior engineering roles, and research collaboration",
+  "profileImage": "/profile-portrait.png",
+  "profileImageAlt": "Choyon Dhor portrait",
+  "profileImageCaption": "Choyon Dhor — AI/ML & Software Developer",
   "profileImageFocalX": 50,
-  "profileImageFocalY": 30,
+  "profileImageFocalY": 18,
   "alternateProfileImage": "",
   "alternateProfileImageAlt": "",
   "transparentProfileImage": "",
   "transparentProfileImageAlt": "",
   "resumeUrl": "",
-  "heroPrimaryCtaLabel": "Enter Research Lab",
-  "heroPrimaryCtaUrl": "/research",
-  "heroSecondaryCtaLabel": "Explore Projects",
-  "heroSecondaryCtaUrl": "/projects",
+  "heroPrimaryCtaLabel": "View Projects",
+  "heroPrimaryCtaUrl": "/projects",
+  "heroSecondaryCtaLabel": "Contact Me",
+  "heroSecondaryCtaUrl": "/contact",
   "heroOrbitLabels": [
-    "Compilers & Systems",
-    "Deep Learning & Vision",
-    "Virtual Machines",
-    "Full-Stack Web",
-    "Energy Informatics",
-    "Explainable AI"
+    "AI/ML",
+    "Full-Stack",
+    "Python",
+    "React & Node",
+    "Systems",
+    "Applied Research"
   ],
   "stats": [
     {
@@ -73,139 +73,147 @@ export const initialSiteSettings = {
       "url": ""
     }
   ],
-  "terminalGreeting": "Welcome, explorer. You are connected to Choyon Dhor's interactive researcher operating system.",
-  "aboutTitle": "Behind the profile",
-  "aboutStory": "I am a final-year Computer Science and Engineering undergraduate who cares deeply about research, useful software, disciplined execution and human impact. I enjoy building systems that connect technical rigor with real people and real problems.",
-  "academicBackground": "My academic foundation is rooted in computer science fundamentals, machine learning, problem solving and research-oriented learning.",
-  "researchMotivation": "I am especially motivated by research that makes intelligent systems more context-aware, practical and trustworthy.",
-  "developmentInterests": "I enjoy turning ideas into working systems, from research prototypes to product concepts and interactive experiences.",
-  "leadershipPhilosophy": "Leadership means creating clarity, ownership and momentum so that people can do their best work together.",
-  "communityVision": "I want technology, research and student leadership to create opportunity, confidence and long-term impact for others.",
-  "personalGoals": "My long-term goal is to grow into a strong AI systems researcher while continuing to build products and communities that matter.",
+  "terminalGreeting": "Welcome. Connected to Choyon Dhor's interactive portfolio terminal.",
+  "aboutTitle": "About Choyon Dhor",
+  "aboutStory": "I am a final-year Computer Science and Engineering student focused on building practical software and applying machine learning through hands-on projects and research-oriented work. I enjoy turning ideas into reliable, working systems.",
+  "academicBackground": "Pursuing a B.Sc. in Computer Science and Engineering at Metropolitan University, Bangladesh (CGPA 3.99/4.00), with consistent merit recognition and a strong foundation in algorithms, systems, databases, and machine learning.",
+  "researchMotivation": "My undergraduate research explores short-term electricity load forecasting for the Bangladesh power grid using contextual and disturbance-aware features, with future interest in explainable and reliable ML models.",
+  "developmentInterests": "I enjoy building full-stack web applications with React, Node.js, MongoDB, and SQL, as well as systems projects such as compilers and virtual machines in C and Python.",
+  "leadershipPhilosophy": "Clear communication, shared ownership, and dependable execution help student teams and volunteer groups deliver complex events smoothly.",
+  "communityVision": "I value contributing to university tech communities, helping fellow students build practical skills, and participating in local volunteer efforts.",
+  "personalGoals": "Seeking early-career opportunities as an AI/ML Engineer, Software Engineer, or Full-Stack Developer while continuing to grow my applied research profile for future international graduate studies.",
   "aboutGallery": [],
   "aboutMilestones": [
     {
-      "title": "Academic Excellence",
-      "detail": "Maintained a 3.99/4.00 CGPA in CSE."
+      "title": "Academic Consistency",
+      "detail": "Maintained a 3.99/4.00 CGPA in B.Sc. CSE with three university merit scholarships."
     },
     {
-      "title": "Research Communication",
-      "detail": "Presented current research work in a conference setting."
+      "title": "Conference Presentation",
+      "detail": "Presented undergraduate load forecasting research in a conference setting."
     },
     {
-      "title": "Leadership Impact",
-      "detail": "Contributed to a large university technology festival."
+      "title": "Student Leadership",
+      "detail": "Led 70+ volunteers as Cultural Secretary for MU CSE Fest 2025 (3,000+ participants)."
     }
   ],
   "contactReasons": [
+    "AI/ML Engineering Opportunity",
+    "Software / Full-Stack Role",
+    "Internship Inquiry",
     "Research Collaboration",
     "Graduate Study Opportunity",
-    "AI/ML Project",
-    "Workshop or Speaking",
-    "Community Initiative",
     "General Message"
   ],
   "liveStatus": {
-    "currentResearch": "Context-aware forecasting and future explainable AI extensions",
-    "currentProject": "Portfolio reconstruction and research-driven system building",
-    "currentLearningGoal": "Trustworthy AI and stronger research communication",
-    "currentResponsibility": "Academic work, leadership and community contribution"
+    "currentFocus": "Seeking AI/ML, Software & Full-Stack internships or junior roles",
+    "currentResearch": "Short-term load forecasting for the Bangladesh power grid (undergraduate thesis)",
+    "currentProjects": "Building practical full-stack web applications and applied ML models",
+    "currentlyLearning": "Explainable AI (SHAP), LightGBM/CatBoost, and scalable backend APIs"
   },
   "accent": "#8f7cff",
   "secondaryAccent": "#65d9ff",
-  "footerText": "Designed as an interactive researcher operating system.",
-  "seoTitle": "Choyon Dhor",
-  "seoDescription": "Interactive portfolio of Choyon Dhor: research, projects, leadership, activities, achievements and future goals."
+  "footerText": "Choyon Dhor — AI/ML & Software Developer.",
+  "seoTitle": "Choyon Dhor | AI/ML & Software Developer",
+  "seoDescription": "Portfolio of Choyon Dhor — Computer Science & Engineering student focused on AI/ML engineering, software engineering, full-stack development, and applied research."
 };
 
 const rawPages = [
   {
     "slug": "home",
-    "title": "Identity Core",
-    "eyebrow": "SYSTEM ONLINE",
-    "subtitle": "Researching intelligence. Engineering impact.",
-    "intro": "A professional interactive portfolio balancing research, engineering, leadership, writing and community contribution.",
+    "title": "Choyon Dhor",
+    "eyebrow": "COMPUTER SCIENCE & ENGINEERING",
+    "subtitle": "AI/ML & Software Developer",
+    "intro": "Practical software development, machine learning projects, and applied research.",
     "order": 0
   },
   {
     "slug": "about",
-    "title": "About the Researcher",
-    "eyebrow": "PERSONAL STORY",
-    "subtitle": "The person behind the portfolio.",
-    "intro": "Academic motivation, development interests, leadership philosophy and long-term goals.",
+    "title": "About",
+    "eyebrow": "PROFILE",
+    "subtitle": "Computer Science & Engineering student building practical software and applied ML.",
+    "intro": "Academic background, technical focus, leadership involvement, and career goals.",
     "order": 1
   },
   {
     "slug": "research",
-    "title": "Research Hub",
-    "eyebrow": "ACTIVE RESEARCH",
-    "subtitle": "Multiple research directions, current work and future ideas.",
-    "intro": "A growing research archive covering energy informatics, explainable AI, trustworthy systems and future graduate research directions.",
+    "title": "Research & Academic Work",
+    "eyebrow": "APPLIED RESEARCH",
+    "subtitle": "Undergraduate thesis work, conference presentation, and future research directions.",
+    "intro": "Ongoing work in short-term electricity load forecasting for the Bangladesh power grid, alongside planned future directions.",
     "order": 2
   },
   {
     "slug": "projects",
-    "title": "Project Garage",
-    "eyebrow": "BUILT SYSTEMS",
-    "subtitle": "Ideas engineered into useful products.",
-    "intro": "A portfolio of research-driven systems, prototypes and product experiments.",
+    "title": "Projects",
+    "eyebrow": "ENGINEERING WORK",
+    "subtitle": "Practical software, machine learning, and systems projects.",
+    "intro": "Selected projects demonstrating full-stack development, deep learning, and systems engineering.",
     "order": 3
   },
   {
     "slug": "publications",
-    "title": "Publication Archive",
-    "eyebrow": "RESEARCH OUTPUT",
-    "subtitle": "Manuscripts, presentations and academic communication.",
-    "intro": "Conference presentations, under-review manuscripts and future scholarly output.",
+    "title": "Research & Presentations",
+    "eyebrow": "ACADEMIC PRESENTATIONS",
+    "subtitle": "Conference research presentation and ongoing undergraduate thesis work.",
+    "intro": "An accurate record of conference presentation experience and active research. No published journal papers are claimed.",
     "order": 4
   },
   {
-    "slug": "leadership",
-    "title": "Leadership Command",
-    "eyebrow": "MISSION CONTROL",
-    "subtitle": "People, programs and impact at scale.",
-    "intro": "Leadership roles, event case studies and community-building work.",
+    "slug": "skills",
+    "title": "Technical Skills",
+    "eyebrow": "TECHNICAL STACK",
+    "subtitle": "Hands-on technologies from projects, separated from learning-stage topics.",
+    "intro": "Grouped by category for quick scanning across programming, AI/ML, frontend, backend, databases, and systems.",
     "order": 5
   },
   {
-    "slug": "activities",
-    "title": "Activities and Involvement",
-    "eyebrow": "FIELD NOTES",
-    "subtitle": "Workshops, volunteer work, presentations and university activity.",
-    "intro": "A broader record of technical sessions, community initiatives, volunteering and campus programs.",
+    "slug": "leadership",
+    "title": "Experience & Leadership",
+    "eyebrow": "CAMPUS & COMMUNITY",
+    "subtitle": "University involvement, event coordination, and volunteering.",
+    "intro": "Leadership responsibilities, student organization work, and community contributions.",
     "order": 6
   },
   {
-    "slug": "events",
-    "title": "Event Arena",
-    "eyebrow": "EVENT STORIES",
-    "subtitle": "Programs, festivals and collaborative efforts.",
-    "intro": "Event stories, roles, outcomes and behind-the-scenes work.",
+    "slug": "activities",
+    "title": "Activities & Volunteering",
+    "eyebrow": "INVOLVEMENT",
+    "subtitle": "Conference presentation, volunteer work, and campus outreach.",
+    "intro": "A record of academic presentations, disaster relief volunteering, and university programs.",
     "order": 7
   },
   {
-    "slug": "awards",
-    "title": "Achievement Vault",
-    "eyebrow": "CREDENTIALS",
-    "subtitle": "Academic milestones, scholarships and recognition.",
-    "intro": "Evidence of academic consistency, leadership and contribution.",
+    "slug": "events",
+    "title": "Events",
+    "eyebrow": "CAMPUS PROGRAMS",
+    "subtitle": "University technology festivals and collaborative programs.",
+    "intro": "Event coordination, responsibilities, and outcomes.",
     "order": 8
   },
   {
-    "slug": "blog",
-    "title": "Research Logs",
-    "eyebrow": "KNOWLEDGE STREAM",
-    "subtitle": "Writing on research, engineering and leadership.",
-    "intro": "Research notes, leadership lessons and thoughtful writing.",
+    "slug": "awards",
+    "title": "Education & Achievements",
+    "eyebrow": "ACADEMIC RECORD",
+    "subtitle": "Academic consistency and merit-based scholarships.",
+    "intro": "Verifiable academic milestones and university merit recognition.",
     "order": 9
   },
   {
-    "slug": "contact",
-    "title": "Communication Portal",
-    "eyebrow": "OPEN CHANNEL",
-    "subtitle": "Start a meaningful collaboration.",
-    "intro": "For research collaboration, graduate study opportunities, AI/ML work and community initiatives.",
+    "slug": "blog",
+    "title": "Notes & Writing",
+    "eyebrow": "ARTICLES",
+    "subtitle": "Notes on machine learning, software projects, and leadership.",
+    "intro": "Short reflections from projects, undergraduate research, and campus leadership.",
     "order": 10
+  },
+  {
+    "slug": "contact",
+    "title": "Contact",
+    "eyebrow": "GET IN TOUCH",
+    "subtitle": "Open to early-career engineering roles and research opportunities.",
+    "intro": "Reach out regarding AI/ML engineering, software engineering, full-stack development, or academic collaboration.",
+    "order": 11
   }
 ];
 
@@ -215,18 +223,18 @@ const rawContent = [
     "slug": "context-aware-stlf",
     "title": "Context-Aware and Disturbance-Informed Short-Term Load Forecasting",
     "shortTitle": "Context-Aware STLF",
-    "eyebrow": "CURRENT RESEARCH",
-    "summary": "A major research project studying how contextual and disturbance-aware features improve short-term load forecasting for Bangladesh power demand.",
-    "content": "Electricity demand changes with weather, holidays, Ramadan, load shedding, recovery behavior and social disruption. This research investigates how forecasting models can use contextual information more responsibly and remain useful across changing operating conditions.",
+    "eyebrow": "UNDERGRADUATE THESIS / ONGOING RESEARCH",
+    "summary": "Undergraduate research investigating how contextual and disturbance-aware features improve short-term electricity load forecasting for the Bangladesh power grid.",
+    "content": "Electricity demand changes with weather, holidays, Ramadan, load shedding, recovery behavior and social disruption. This undergraduate research investigates how forecasting models can use contextual information responsibly and remain reliable across changing operating conditions. Parts of this ongoing work were presented as a conference research presentation (not a published journal paper).",
     "category": "Energy Informatics",
-    "status": "Conference Presented",
+    "status": "Ongoing Research · Conference Presented",
     "featured": true,
     "order": 1,
     "tags": [
       "Time Series",
       "Load Forecasting",
       "Context-Aware AI",
-      "Energy Systems"
+      "Bangladesh Power Grid"
     ],
     "technologies": [
       "Python",
@@ -238,20 +246,20 @@ const rawContent = [
     "metrics": [
       {
         "label": "Focus",
-        "value": "1-hour forecasting"
+        "value": "1-hour load forecasting"
       },
       {
         "label": "Model families",
         "value": "Boosting + hybrid"
       },
       {
-        "label": "Manuscript",
-        "value": "Under Review"
+        "label": "Academic Output",
+        "value": "1 Conference Presentation"
       }
     ],
     "links": [
       {
-        "label": "Research Hub",
+        "label": "Research Details",
         "url": "/research/context-aware-stlf"
       }
     ],
@@ -303,23 +311,19 @@ const rawContent = [
           "status": "Completed"
         },
         {
-          "label": "Writing",
+          "label": "Conference Presentation",
           "status": "Completed"
         },
         {
-          "label": "Submission",
-          "status": "Completed"
-        },
-        {
-          "label": "Review",
-          "status": "Under Review"
+          "label": "Thesis Documentation",
+          "status": "In Progress"
         }
       ],
-      "publicationStatus": "Manuscript Under Review",
-      "conferenceStatus": "Conference Presented",
-      "resultsNote": "Results will be added as the research progresses and as public sharing becomes appropriate.",
+      "publicationStatus": "Unpublished (Undergraduate Thesis / Ongoing Research)",
+      "conferenceStatus": "Presented at a research conference (presentation only, not a published paper)",
+      "resultsNote": "Results and documentation are being finalized as part of ongoing undergraduate thesis work.",
       "futureWork": [
-        "Explainability",
+        "Explainability (SHAP)",
         "Regime-aware models",
         "Transformer-based extensions"
       ]
@@ -330,9 +334,9 @@ const rawContent = [
     "slug": "explainable-energy-ai",
     "title": "Explainable AI for Energy System Forecasting",
     "shortTitle": "Explainable Energy AI",
-    "eyebrow": "FUTURE RESEARCH",
-    "summary": "A planned research direction focused on understanding why forecasting models shift their predictions under unusual operating conditions.",
-    "content": "This line of work explores how SHAP, attribution methods and interpretable modeling can make forecasting systems more transparent to researchers and operators.",
+    "eyebrow": "PLANNED FUTURE DIRECTION",
+    "summary": "A planned future research direction focused on understanding why forecasting models shift their predictions under unusual operating conditions.",
+    "content": "This planned direction explores how SHAP, feature attribution methods and interpretable modeling can make forecasting systems more transparent to engineers and operators.",
     "category": "Explainable AI",
     "status": "Planning",
     "order": 2,
@@ -363,9 +367,9 @@ const rawContent = [
     "slug": "trustworthy-ai-for-resilient-energy-systems",
     "title": "Trustworthy AI for Resilient Energy Systems",
     "shortTitle": "Trustworthy Energy AI",
-    "eyebrow": "RESEARCH IDEA",
-    "summary": "A future direction on robustness, trust and decision support in intelligent energy systems.",
-    "content": "This idea explores reliability, transparency and human-centered decision support in energy-focused machine learning systems.",
+    "eyebrow": "FUTURE RESEARCH IDEA",
+    "summary": "A future research idea on robustness, trust and decision support in intelligent energy systems.",
+    "content": "This future idea explores reliability, transparency and human-centered decision support in energy-focused machine learning systems.",
     "category": "Trustworthy AI",
     "status": "Idea",
     "order": 3,
@@ -861,173 +865,120 @@ const rawContent = [
   },
   {
     "type": "skill",
-    "slug": "compiler-construction",
-    "title": "Compiler Construction & Systems Programming",
-    "eyebrow": "SYSTEMS CORE",
-    "summary": "End-to-end compiler engineering: lexical analysis with Flex, LALR grammar parsing with Bison, AST synthesis, nested scope symbol table management, semantic type checking, and Three-Address Code (TAC) generation on Linux/Ubuntu.",
-    "category": "Systems & Compilers",
-    "status": "Lead Developer",
+    "slug": "programming-languages",
+    "title": "Programming Languages",
+    "eyebrow": "CORE LANGUAGES",
+    "summary": "Hands-on programming across Python, JavaScript, Java, C, and C++ for machine learning, web development, data structures, and systems coursework.",
+    "category": "Hands-On Stack",
+    "status": "Hands-On",
     "order": 1,
     "technologies": [
-      "Flex",
-      "Bison",
+      "Python",
+      "JavaScript",
+      "Java",
       "C",
-      "C++",
-      "Three-Address Code",
-      "Linux / Ubuntu",
-      "Makefile"
-    ],
-    "metrics": [
-      {
-        "label": "Pipeline",
-        "value": "Lexer > Parser > AST > TAC"
-      },
-      {
-        "label": "Environment",
-        "value": "Ubuntu Linux"
-      }
+      "C++"
     ]
   },
   {
     "type": "skill",
-    "slug": "virtual-machines",
-    "title": "Virtual Machines & Language Engines",
-    "eyebrow": "ENGINE ARCHITECTURE",
-    "summary": "Design and implementation of pure stack-based bytecode virtual machines, instruction disassemblers, recursive descent expression evaluators, call frame management, and runtime memory stacks built with zero external runtime eval/exec.",
-    "category": "Systems & Compilers",
-    "status": "Production Built",
+    "slug": "machine-learning-ai",
+    "title": "Machine Learning & AI",
+    "eyebrow": "APPLIED AI / ML",
+    "summary": "Practical experience building and evaluating supervised learning, deep learning, and time-series forecasting models with scikit-learn, PyTorch, and gradient boosting.",
+    "category": "Hands-On Stack",
+    "status": "Hands-On",
     "order": 2,
     "technologies": [
-      "Python 3",
-      "Bytecode VM",
-      "Stack Machine",
-      "Recursive Descent",
-      "Disassembler",
-      "Opcode Design"
-    ],
-    "metrics": [
-      {
-        "label": "Architecture",
-        "value": "Stack-Based VM"
-      },
-      {
-        "label": "Safety",
-        "value": "Zero eval/exec"
-      }
-    ]
-  },
-  {
-    "type": "skill",
-    "slug": "deep-learning-cv",
-    "title": "Deep Learning & Computer Vision",
-    "eyebrow": "AI & VISION",
-    "summary": "Designing, training and deploying Convolutional Neural Networks (CNNs) in PyTorch. Experienced in feature map extraction, hyperparameter tuning, model evaluation (confusion matrix, precision/recall), and interactive web deployments via Gradio and Hugging Face.",
-    "category": "AI & Machine Learning",
-    "status": "Deployed & Verified",
-    "order": 3,
-    "technologies": [
+      "Machine Learning",
+      "Deep Learning",
+      "scikit-learn",
       "PyTorch",
       "CNN",
-      "Torchvision",
-      "Gradio",
-      "Hugging Face Spaces",
-      "NumPy",
-      "Scikit-Learn"
-    ],
-    "metrics": [
-      {
-        "label": "Accuracy",
-        "value": "99.06% on MNIST"
-      },
-      {
-        "label": "Deployment",
-        "value": "Hugging Face Spaces"
-      }
+      "KNN",
+      "SVM",
+      "Random Forest",
+      "XGBoost"
     ]
   },
   {
     "type": "skill",
-    "slug": "full-stack-web",
-    "title": "Full-Stack Web & Relational Databases",
-    "eyebrow": "PLATFORM ENGINEERING",
-    "summary": "Engineering scalable multi-tier web platforms with React.js, Node.js, Express, and PostgreSQL/MongoDB. Designing RESTful APIs, role-based access control, responsive interfaces, and continuous cloud deployments.",
-    "category": "Software Engineering",
-    "status": "Production Deployed",
+    "slug": "frontend-development",
+    "title": "Frontend Development",
+    "eyebrow": "WEB INTERFACES",
+    "summary": "Building responsive, component-driven web interfaces using React, HTML, CSS, and JavaScript.",
+    "category": "Hands-On Stack",
+    "status": "Hands-On",
+    "order": 3,
+    "technologies": [
+      "React",
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ]
+  },
+  {
+    "type": "skill",
+    "slug": "backend-development",
+    "title": "Backend Development",
+    "eyebrow": "SERVER & APIS",
+    "summary": "Developing backend services, authentication flows, and RESTful APIs using Node.js and Express.",
+    "category": "Hands-On Stack",
+    "status": "Hands-On",
     "order": 4,
     "technologies": [
-      "React.js",
       "Node.js",
       "Express",
-      "PostgreSQL",
-      "MongoDB",
-      "REST APIs",
-      "Tailwind CSS"
-    ],
-    "metrics": [
-      {
-        "label": "Architecture",
-        "value": "3-Tier Web"
-      },
-      {
-        "label": "Cloud Hosts",
-        "value": "Netlify & Vercel"
-      }
+      "REST APIs"
     ]
   },
   {
     "type": "skill",
-    "slug": "machine-learning",
-    "title": "Machine Learning & Time-Series Forecasting",
-    "eyebrow": "ANALYTICAL MODELING",
-    "summary": "Evidence-backed experience in feature engineering, tabular predictive modeling, and chronological validation for real-world load forecasting and regression tasks.",
-    "category": "AI & Machine Learning",
-    "status": "Research Proven",
+    "slug": "databases",
+    "title": "Databases",
+    "eyebrow": "DATA STORAGE",
+    "summary": "Designing schemas and writing queries across document and relational databases including MongoDB, SQL, and PostgreSQL.",
+    "category": "Hands-On Stack",
+    "status": "Hands-On",
     "order": 5,
     "technologies": [
-      "Scikit-learn",
-      "XGBoost",
-      "LightGBM",
-      "CatBoost",
-      "Pandas",
-      "NumPy"
-    ],
-    "metrics": [
-      {
-        "label": "Focus",
-        "value": "Time-Series AI"
-      },
-      {
-        "label": "Validation",
-        "value": "Chronological CV"
-      }
+      "MongoDB",
+      "SQL",
+      "PostgreSQL"
     ]
   },
   {
     "type": "skill",
-    "slug": "programming",
-    "title": "Core Programming & Algorithms",
-    "eyebrow": "ENGINEERING FOUNDATION",
-    "summary": "Strong command of computational fundamentals, algorithmic problem solving, data structures, and memory-safe design across C, C++, Python, and Java.",
-    "category": "Software Engineering",
-    "status": "Academic Core",
+    "slug": "systems-and-tools",
+    "title": "Systems & Developer Tools",
+    "eyebrow": "ENGINEERING TOOLS",
+    "summary": "Practical experience from compiler construction, virtual machine implementation, and Linux development environments.",
+    "category": "Hands-On Stack",
+    "status": "Hands-On",
     "order": 6,
     "technologies": [
-      "C",
-      "C++",
-      "Python",
-      "Java",
-      "SQL",
-      "Git"
-    ],
-    "metrics": [
-      {
-        "label": "CGPA",
-        "value": "3.99/4.00"
-      },
-      {
-        "label": "Foundation",
-        "value": "Data Structures & Algos"
-      }
+      "Flex & Bison",
+      "Linux / Ubuntu",
+      "Git",
+      "Makefile",
+      "Gradio"
+    ]
+  },
+  {
+    "type": "skill",
+    "slug": "currently-learning",
+    "title": "Currently Learning & Exploring",
+    "eyebrow": "LEARNING STAGE",
+    "summary": "Technologies and research topics I am actively studying through ongoing thesis work and personal projects.",
+    "category": "Currently Learning",
+    "status": "Learning",
+    "order": 7,
+    "technologies": [
+      "Explainable AI (SHAP)",
+      "LightGBM",
+      "CatBoost",
+      "Hybrid Time-Series Models",
+      "TypeScript"
     ]
   },
   {
@@ -1069,8 +1020,8 @@ const rawContent = [
     "type": "timeline",
     "slug": "complete-undergraduate-thesis",
     "title": "Complete Undergraduate Thesis",
-    "eyebrow": "2026 MISSION",
-    "summary": "Finish the current thesis work with reproducible experiments and strong documentation.",
+    "eyebrow": "CURRENT ACADEMIC GOAL",
+    "summary": "Finish the short-term load forecasting thesis with reproducible experiments and clear documentation.",
     "category": "Short Term",
     "status": "Active",
     "order": 1,
@@ -1078,21 +1029,21 @@ const rawContent = [
   },
   {
     "type": "timeline",
-    "slug": "journal-submission",
-    "title": "Future Journal Submission",
-    "eyebrow": "NEXT RESEARCH STEP",
-    "summary": "Extend current work into a stronger submission when the research is ready.",
+    "slug": "early-career-engineering",
+    "title": "Early-Career AI/ML & Software Roles",
+    "eyebrow": "CAREER FOCUS",
+    "summary": "Contribute to engineering teams as an AI/ML Engineer, Software Engineer, or Full-Stack Developer.",
     "category": "Short Term",
-    "status": "Planned",
+    "status": "Active",
     "order": 2,
     "startDate": "2026-07-01"
   },
   {
     "type": "timeline",
-    "slug": "fully-funded-european-masters",
-    "title": "Fully Funded European Masters",
+    "slug": "international-graduate-studies",
+    "title": "International Graduate Studies",
     "eyebrow": "FUTURE HORIZON",
-    "summary": "Pursue advanced study in AI, machine learning or intelligent systems.",
+    "summary": "Pursue graduate study in AI, machine learning, or intelligent systems while building applied research experience.",
     "category": "Medium Term",
     "status": "Planned",
     "order": 3,
@@ -1111,5 +1062,4 @@ export const content = rawContent.map((c, i) => {
   item._id = item._id || item.slug || `item-${i + 1}`;
   return item;
 });
-
 

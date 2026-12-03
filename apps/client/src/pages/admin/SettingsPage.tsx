@@ -19,7 +19,11 @@ export function SettingsPage() {
         const local = localStorage.getItem('nexus_custom_settings');
         if (local) {
           const parsed = JSON.parse(local);
-          setForm({ ...data, ...parsed });
+          const merged = { ...data, ...parsed };
+          if (!merged.profileImage && data.profileImage) {
+            merged.profileImage = data.profileImage;
+          }
+          setForm(merged);
           return;
         }
       } catch {}

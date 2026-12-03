@@ -4,10 +4,10 @@ import { useExperience } from '../context/ExperienceContext';
 
 const lines = [
   'INITIALIZING CHOYON//NEXUS...',
-  'Loading Research Profile...',
-  'Connecting Publication Archive...',
-  'Calibrating AI Laboratory...',
-  'System Online.'
+  'Loading Profile & Technical Stack...',
+  'Connecting Projects & Applied Research...',
+  'Preparing Portfolio Workspace...',
+  'Ready.'
 ];
 
 export function BootSequence() {
@@ -46,7 +46,7 @@ export function BootSequence() {
             <div className="boot-overlay__footer">
               <div>
                 <strong>CHOYON DHOR</strong>
-                <span>AI &amp; Machine Learning Research Aspirant</span>
+                <span>AI/ML &amp; Software Developer</span>
               </div>
               <button className="button ghost" onClick={dismissBoot}>Skip Intro</button>
             </div>

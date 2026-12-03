@@ -1,4 +1,5 @@
-import { Download, ExternalLink } from 'lucide-react';
+import { Download } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { PageHeader } from '../../components/PageHeader';
 import { LightboxGallery } from '../../components/LightboxGallery';
 import { GlassCard } from '../../components/GlassCard';
@@ -11,18 +12,33 @@ export function AboutPage() {
   const gallery = normalizeMediaCollection(settings.aboutGallery);
   const milestones = settings.aboutMilestones || [];
   const portrait = settings.alternateProfileImage || settings.profileImage;
+  const portraitSrc = portrait ? mediaUrl(portrait) : '';
+  const [portraitFailed, setPortraitFailed] = useState(false);
+
+  useEffect(() => {
+    setPortraitFailed(false);
+  }, [portraitSrc]);
 
   return <>
-    <PageHeader page={page('about')} fallbackTitle="About the Researcher" />
+    <PageHeader page={page('about')} fallbackTitle="About Choyon Dhor" />
     <section className="container section first-section about-grid">
       <GlassCard className="about-portrait-card">
         <div className="about-portrait">
-          {portrait ? <img src={mediaUrl(portrait)} alt={settings.profileImageAlt || `${settings.heroTitle} portrait`} /> : <div className="about-portrait__fallback">{settings.heroTitle.split(' ').map((part) => part[0]).join('').slice(0, 2)}</div>}
+          {portraitSrc && !portraitFailed ? (
+            <img
+              src={portraitSrc}
+              alt={settings.profileImageAlt || `${settings.heroTitle} portrait`}
+              style={{ objectPosition: `${settings.profileImageFocalX ?? 50}% ${settings.profileImageFocalY ?? 18}%` }}
+              onError={() => setPortraitFailed(true)}
+            />
+          ) : (
+            <div className="about-portrait__fallback">{settings.heroTitle.split(' ').map((part) => part[0]).join('').slice(0, 2)}</div>
+          )}
         </div>
         <div className="about-portrait-copy">
-          <span className="eyebrow">IDENTITY</span>
+          <span className="eyebrow">PROFILE</span>
           <h2>{settings.heroTitle}</h2>
-          <p>{settings.heroSecondaryTitle}</p>
+          <p>{settings.heroSubtitle || 'AI/ML & Software Developer'}</p>
           {settings.profileImageCaption && <small>{settings.profileImageCaption}</small>}
           {settings.resumeUrl && <a className="button primary" href={settings.resumeUrl} target="_blank" rel="noreferrer"><Download size={16} /> Download CV</a>}
         </div>

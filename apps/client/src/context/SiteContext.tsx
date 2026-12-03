@@ -26,14 +26,18 @@ export function SiteProvider({ children }: { children: ReactNode }) {
         console.warn('API bootstrap call failed, using bundled starter data:', err);
       }
 
-      // Merge local settings cache if present
+      // Merge local settings cache if present, without letting an empty profileImage wipe out the public portrait
       try {
         const local = localStorage.getItem('nexus_custom_settings');
         if (local) {
           const parsed = JSON.parse(local);
+          const mergedSettings = { ...baseData.settings, ...parsed };
+          if (!mergedSettings.profileImage && baseData.settings.profileImage) {
+            mergedSettings.profileImage = baseData.settings.profileImage;
+          }
           baseData = {
             ...baseData,
-            settings: { ...baseData.settings, ...parsed }
+            settings: mergedSettings
           };
         }
       } catch {}

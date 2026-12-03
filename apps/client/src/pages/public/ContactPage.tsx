@@ -50,7 +50,7 @@ export function ContactPage() {
   return <>
     <PageHeader page={page('contact')} fallbackTitle="Communication Portal" />
     <section className="container contact-layout section first-section">
-      <GlassCard className="contact-console"><div className="contact-signal"><Radio /><span>OPEN CHANNEL</span></div><h2>Let's build something meaningful.</h2><p>Available for research collaboration, graduate opportunities, AI projects, workshops, speaking and community-focused initiatives.</p>
+      <GlassCard className="contact-console"><div className="contact-signal"><Radio /><span>OPEN FOR OPPORTUNITIES</span></div><h2>Let&apos;s connect.</h2><p>Open to early-career roles in AI/ML engineering, software engineering, and full-stack development, as well as applied research and graduate study opportunities.</p>
         <div className="contact-links">{contactLinks.map((entry) => <a href={entry.url} key={`${entry.label}-${entry.url}`} target="_blank" rel="noreferrer">{entry.label}<ExternalLink size={15} /></a>)}</div>
       </GlassCard>
       <GlassCard className="contact-form-card">{sent ? <div className="transmission-success"><span>TRANSMISSION SUCCESSFUL</span><h2>Your message entered the Nexus.</h2><button className="button" onClick={() => setSent(false)}>Send another</button></div> : <form onSubmit={submit} className="form-grid">

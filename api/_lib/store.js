@@ -40,11 +40,11 @@ let siteMessages = [
 let siteMedia = [
   {
     _id: 'media-avatar-1',
-    filename: 'avatar.jpg',
-    url: '/avatar.jpg',
-    thumbnailUrl: '/avatar.jpg',
-    altText: 'Choyon Dhor profile photo',
-    caption: 'Choyon Dhor – Lead Researcher & Developer',
+    filename: 'profile-portrait.png',
+    url: '/profile-portrait.png',
+    thumbnailUrl: '/profile-portrait.png',
+    altText: 'Choyon Dhor portrait',
+    caption: 'Choyon Dhor — AI/ML & Software Developer',
     category: 'Profile',
     createdAt: new Date().toISOString()
   },
