@@ -12,8 +12,9 @@ export function PagesManagerPage() {
   const { data } = useQuery({ queryKey: ['admin-pages'], queryFn: async () => (await api.get<{ pages: PageData[] }>('/admin/pages')).data.pages });
   const save = useMutation({
     mutationFn: async (page: Partial<PageData>) => {
-      const id = page._id || page.slug;
-      return id ? api.put(`/admin/pages/${id}`, page) : api.post('/admin/pages', page);
+      return page._id
+        ? api.put(`/admin/pages/${page._id}`, page)
+        : api.post('/admin/pages', page);
     },
     onSuccess: () => { client.invalidateQueries({ queryKey: ['admin-pages'] }); client.invalidateQueries({ queryKey: ['bootstrap'] }); setEditing(null); toast.success('Page saved.'); },
     onError: (e) => toast.error(e.message)

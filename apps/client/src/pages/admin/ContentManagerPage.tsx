@@ -19,8 +19,9 @@ export function ContentManagerPage() {
   const { data, isLoading } = useQuery({ queryKey: ['admin-content'], queryFn: async () => (await api.get<{ items: ContentItem[] }>('/admin/content')).data.items });
   const save = useMutation({
     mutationFn: async (item: Partial<ContentItem>) => {
-      const id = item._id || item.slug;
-      return id ? (await api.put(`/admin/content/${id}`, item)).data : (await api.post('/admin/content', item)).data;
+      return item._id
+        ? (await api.put(`/admin/content/${item._id}`, item)).data
+        : (await api.post('/admin/content', item)).data;
     },
     onSuccess: () => { queryClient.invalidateQueries({ queryKey: ['admin-content'] }); queryClient.invalidateQueries({ queryKey: ['bootstrap'] }); setEditing(null); toast.success('Content saved.'); },
     onError: (error) => toast.error(error.message)
