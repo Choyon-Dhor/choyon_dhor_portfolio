@@ -231,10 +231,20 @@ export function HomePage() {
           <Link className="button primary" to={settings.heroPrimaryCtaUrl || '/projects'}>
             {settings.heroPrimaryCtaLabel || 'View Projects'} <ArrowRight size={17} />
           </Link>
-          {hasResumeAsset && (
-            <a className="button" href={settings.resumeUrl} target="_blank" rel="noreferrer">
+          {hasResumeAsset ? (
+            <a
+              className="button"
+              href={settings.resumeUrl}
+              target={settings.resumeUrl.startsWith('data:') ? undefined : '_blank'}
+              rel={settings.resumeUrl.startsWith('data:') ? undefined : 'noreferrer'}
+              download={settings.resumeUrl.startsWith('data:') ? 'Choyon_Dhor_CV.pdf' : undefined}
+            >
               <Download size={17} /> Download CV
             </a>
+          ) : (
+            <Link className="button" to="/contact">
+              <Download size={17} /> Request CV
+            </Link>
           )}
           <Link className="button ghost" to={settings.heroSecondaryCtaUrl || '/contact'}>
             {settings.heroSecondaryCtaLabel || 'Contact Me'}

@@ -520,6 +520,42 @@ export class MongoApiObject extends DurableObject<Env> {
         return jsonResponse(request, this.env, { item: fallback });
       }
 
+      if (pathname === '/api/public/visit' && method === 'POST') {
+        const db = await this.getDb();
+        if (!db) return jsonResponse(request, this.env, { recorded: false }, 200);
+
+        const body: Record<string, unknown> = await readJsonBody(request).catch(() => ({}));
+        const pagePath = typeof body.path === 'string' ? body.path.slice(0, 120) : '/';
+        const ip = request.headers.get('cf-connecting-ip') || 'unknown';
+        const ua = request.headers.get('user-agent') || 'unknown';
+        const visitorHash = crypto.createHash('sha256').update(`${ip}|${ua}`).digest('hex').slice(0, 32);
+        const todayKey = new Date().toISOString().slice(0, 10);
+        const now = new Date();
+
+        await Promise.all([
+          db.collection('siteanalytics').updateOne(
+            { key: 'primary' },
+            {
+              $inc: { totalViews: 1, [`daily.${todayKey}`]: 1 },
+              $set: { lastVisitAt: now, lastPath: pagePath },
+              $setOnInsert: { key: 'primary', createdAt: now }
+            },
+            { upsert: true }
+          ),
+          db.collection('sitevisitors').updateOne(
+            { visitorHash },
+            {
+              $set: { lastVisitAt: now, lastVisitDate: todayKey },
+              $inc: { visits: 1 },
+              $setOnInsert: { visitorHash, firstVisitAt: now, firstVisitDate: todayKey }
+            },
+            { upsert: true }
+          )
+        ]);
+
+        return jsonResponse(request, this.env, { recorded: true }, 200);
+      }
+
       if (pathname === '/api/public/contact' && method === 'POST') {
         const data = contactSchema.parse(await readJsonBody(request));
         const clientIp = request.headers.get('cf-connecting-ip') || 'unknown';
@@ -545,19 +581,29 @@ export class MongoApiObject extends DurableObject<Env> {
         if (!db) throw new HttpError(503, 'Database connection unavailable');
 
         if (pathname === '/api/admin/dashboard' && method === 'GET') {
-          const [contentCounts, unreadMessages, totalPages, recentMessages, mediaCount] = await Promise.all([
+          const todayKey = new Date().toISOString().slice(0, 10);
+          const [contentCounts, unreadMessages, totalPages, recentMessages, mediaCount, analyticsDoc, uniqueVisitors, todayVisitors] = await Promise.all([
             db.collection('contentitems').aggregate([{ $group: { _id: '$type', count: { $sum: 1 } } }]).toArray(),
             db.collection('contactmessages').countDocuments({ status: 'new' }),
             db.collection('pages').countDocuments(),
             db.collection('contactmessages').find().sort({ createdAt: -1 }).limit(5).toArray(),
-            db.collection('mediaassets').countDocuments()
+            db.collection('mediaassets').countDocuments(),
+            db.collection('siteanalytics').findOne({ key: 'primary' }),
+            db.collection('sitevisitors').countDocuments(),
+            db.collection('sitevisitors').countDocuments({ lastVisitDate: todayKey })
           ]);
+          const totalViews = typeof analyticsDoc?.totalViews === 'number' ? analyticsDoc.totalViews : 0;
           return jsonResponse(request, this.env, serializeDoc({
             contentCounts,
             unreadMessages,
             totalPages,
             recentMessages,
-            mediaCount
+            mediaCount,
+            analytics: {
+              totalViews,
+              uniqueVisitors,
+              todayVisitors
+            }
           }));
         }
 

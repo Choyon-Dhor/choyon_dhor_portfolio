@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { FlaskConical, FolderKanban, Home, Mail, Menu, TerminalSquare, Volume2, VolumeX, X } from 'lucide-react';
+import { Download, FlaskConical, FolderKanban, Home, Mail, Menu, TerminalSquare, Volume2, VolumeX, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { BootSequence } from '../components/BootSequence';
@@ -7,7 +7,7 @@ import { ExperienceDock } from '../components/ExperienceDock';
 import { Terminal } from '../components/Terminal';
 import { useExperience } from '../context/ExperienceContext';
 import { useSite } from '../context/SiteContext';
-import { mediaUrl } from '../lib/api';
+import { api, mediaUrl } from '../lib/api';
 import type { ContentItem, ContentType, PageData, SiteSettings } from '../types';
 
 const nav = [
@@ -83,6 +83,17 @@ export function PublicLayout() {
     setMenuOpen(false);
   }, [location.pathname]);
 
+  useEffect(() => {
+    try {
+      if (window.sessionStorage.getItem('portfolio_visit_logged')) return;
+      window.sessionStorage.setItem('portfolio_visit_logged', '1');
+      void api.post('/public/visit', { path: location.pathname }).catch(() => undefined);
+    } catch {}
+  }, [location.pathname]);
+
+  const hasResumeAsset = Boolean(settings.resumeUrl && settings.resumeUrl.trim());
+  const isDataResume = Boolean(settings.resumeUrl?.startsWith('data:'));
+
   const socials = useMemo(() => settings.socials.filter((entry) => typeof entry.url === 'string' && entry.url), [settings.socials]);
 
   return <div className="site-shell">
@@ -96,6 +107,17 @@ export function PublicLayout() {
         {drawerExtraNav.map(([to, label]) => <NavLink key={to} to={to} className="mobile-drawer-only" onClick={() => setMenuOpen(false)}>{label}</NavLink>)}
       </nav>
       <div className="top-actions">
+        {hasResumeAsset && (
+          <a
+            className="topbar-terminal"
+            href={settings.resumeUrl}
+            target={isDataResume ? undefined : '_blank'}
+            rel={isDataResume ? undefined : 'noreferrer'}
+            download={isDataResume ? 'Choyon_Dhor_CV.pdf' : undefined}
+          >
+            <Download size={15} /> CV
+          </a>
+        )}
         <button className="icon-button" onClick={toggleSound} aria-label="Toggle sound">{soundEnabled ? <Volume2 size={17} /> : <VolumeX size={17} />}</button>
         <button className="topbar-terminal" onClick={openTerminal}><TerminalSquare size={16} /> Terminal</button>
         <button className="menu-button" onClick={() => setMenuOpen((value) => !value)} aria-label="Toggle menu" aria-expanded={menuOpen}>{menuOpen ? <X size={19} /> : <Menu size={19} />}</button>

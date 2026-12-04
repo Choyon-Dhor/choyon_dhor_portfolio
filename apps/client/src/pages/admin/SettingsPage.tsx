@@ -129,7 +129,49 @@ export function SettingsPage() {
         </label>
       </div>
       <label>Transparent portrait alt<input value={form.transparentProfileImageAlt || ''} onChange={(e) => set('transparentProfileImageAlt', e.target.value)} /></label>
-      <label>Resume URL<input placeholder="/uploads/resume.pdf or https://..." value={form.resumeUrl} onChange={(e) => set('resumeUrl', e.target.value)} /><small>Optional. If this is empty, the hero button will show a CV request email link instead of opening a file.</small></label>
+      <div className="full admin-builder-box">
+        <div className="admin-builder-box__header">
+          <div>
+            <strong>Resume / CV (PDF or Link)</strong>
+            <small>Upload a PDF directly (up to 1.5 MB) or paste a Google Drive / public PDF link. Adds a Download CV button to the Hero, Header, About, and Contact sections.</small>
+          </div>
+          <div style={{ display: 'flex', gap: 8 }}>
+            <label className="button" style={{ cursor: 'pointer', minHeight: 34, padding: '0 12px', fontSize: 12 }}>
+              <Upload size={14} /> Upload CV (PDF)
+              <input
+                type="file"
+                accept="application/pdf"
+                style={{ display: 'none' }}
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  if (!file) return;
+                  if (file.size > 1.5 * 1024 * 1024) {
+                    toast.error('PDF is larger than 1.5 MB. Please compress it or paste a Google Drive link.');
+                    return;
+                  }
+                  const reader = new FileReader();
+                  reader.onload = () => {
+                    set('resumeUrl', String(reader.result || ''));
+                    toast.success('CV PDF attached! Click Save settings to publish.');
+                  };
+                  reader.readAsDataURL(file);
+                }}
+              />
+            </label>
+            {form.resumeUrl && (
+              <button type="button" className="button ghost" style={{ minHeight: 34, padding: '0 12px', fontSize: 12 }} onClick={() => set('resumeUrl', '')}>
+                Clear
+              </button>
+            )}
+          </div>
+        </div>
+        <input
+          placeholder="https://drive.google.com/... or click Upload CV (PDF)"
+          value={form.resumeUrl.startsWith('data:') ? '(Uploaded PDF attached — click Save settings)' : form.resumeUrl}
+          readOnly={form.resumeUrl.startsWith('data:')}
+          onChange={(e) => set('resumeUrl', e.target.value)}
+        />
+      </div>
       <label>Hero primary CTA label<input value={form.heroPrimaryCtaLabel} onChange={(e) => set('heroPrimaryCtaLabel', e.target.value)} /></label>
       <label>Hero primary CTA URL<input value={form.heroPrimaryCtaUrl} onChange={(e) => set('heroPrimaryCtaUrl', e.target.value)} /></label>
       <label>Hero secondary CTA label<input value={form.heroSecondaryCtaLabel} onChange={(e) => set('heroSecondaryCtaLabel', e.target.value)} /></label>
