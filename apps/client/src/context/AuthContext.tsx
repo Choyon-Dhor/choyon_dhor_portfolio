@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
-import { api } from '../lib/api';
+import { api, setAuthToken } from '../lib/api';
 import type { User } from '../types';
 
 interface AuthContextValue {
@@ -20,13 +20,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const login = async (email: string, password: string) => {
-    const { data } = await api.post<{ user: User }>('/auth/login', { email, password });
+    const { data } = await api.post<{ user: User; token?: string }>('/auth/login', { email, password });
+    if (data.token) setAuthToken(data.token);
     setUser(data.user);
   };
 
   const logout = async () => {
-    await api.post('/auth/logout');
-    setUser(null);
+    try {
+      await api.post('/auth/logout');
+    } finally {
+      setAuthToken(null);
+      setUser(null);
+    }
   };
 
   return <AuthContext.Provider value={{ user, loading, login, logout }}>{children}</AuthContext.Provider>;

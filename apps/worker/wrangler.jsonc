@@ -1,0 +1,30 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "choyon-nexus-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "NODE_ENV": "production",
+    "COOKIE_SECURE": "true",
+    "CLIENT_URL": "https://choyon-dhor-portfolio.pages.dev",
+    "ADMIN_NAME": "Choyon Dhor"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "MONGO_API",
+        "class_name": "MongoApiObject"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["MongoApiObject"]
+    }
+  ]
+}

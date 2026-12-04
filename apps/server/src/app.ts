@@ -23,10 +23,10 @@ app.set('trust proxy', 1);
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 app.use(cors({
   origin: (origin, callback) => {
-    if (!origin || clientOrigins.includes(origin) || origin.endsWith('.vercel.app') || origin.includes('localhost')) {
+    if (!origin || clientOrigins.includes(origin) || (env.NODE_ENV !== 'production' && origin.includes('localhost'))) {
       return callback(null, true);
     }
-    return callback(null, true);
+    return callback(new Error('Not allowed by CORS'));
   },
   credentials: true
 }));
