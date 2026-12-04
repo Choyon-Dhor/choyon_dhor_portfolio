@@ -34,8 +34,15 @@ class HttpError extends Error {
   }
 }
 
+function cleanSecret(val: string | undefined, keyName: string): string {
+  let s = (val || '').trim();
+  const prefix = `${keyName}=`;
+  if (s.startsWith(prefix)) s = s.slice(prefix.length).trim();
+  return s.replace(/^["']|["']$/g, '').trim();
+}
+
 function getJwtSecret(env: Env): string {
-  const raw = (env.JWT_SECRET || '').trim();
+  const raw = cleanSecret(env.JWT_SECRET, 'JWT_SECRET');
   if (raw.length >= 32) return raw;
   if (raw.length > 0) return raw.padEnd(32, '_');
   if (env.NODE_ENV === 'production') {
@@ -225,11 +232,13 @@ export class MongoApiObject extends DurableObject<Env> {
     // Never drops, deletes, or overwrites existing collections or documents.
     try {
       const usersCol = db.collection('users');
-      if ((await usersCol.countDocuments()) === 0 && this.env.ADMIN_EMAIL && this.env.ADMIN_PASSWORD) {
-        const passwordHash = await hashPassword(this.env.ADMIN_PASSWORD);
+      const adminEmail = cleanSecret(this.env.ADMIN_EMAIL, 'ADMIN_EMAIL').toLowerCase();
+      const adminPassword = cleanSecret(this.env.ADMIN_PASSWORD, 'ADMIN_PASSWORD');
+      if ((await usersCol.countDocuments()) === 0 && adminEmail && adminPassword) {
+        const passwordHash = await hashPassword(adminPassword);
         await usersCol.insertOne({
           name: this.env.ADMIN_NAME || 'Choyon Dhor',
-          email: this.env.ADMIN_EMAIL.toLowerCase().trim(),
+          email: adminEmail,
           passwordHash,
           role: 'admin',
           createdAt: new Date(),
@@ -375,8 +384,38 @@ export class MongoApiObject extends DurableObject<Env> {
         const db = await this.getDb();
         if (!db) throw new HttpError(503, 'Database connection unavailable');
 
-        const user = await db.collection('users').findOne({ email: body.email.toLowerCase().trim() });
-        if (!user || !user.passwordHash || !(await verifyPassword(body.password, String(user.passwordHash)))) {
+        const normalizedEmail = body.email.toLowerCase().trim();
+        let user = await db.collection('users').findOne({ email: normalizedEmail });
+        let passwordValid = Boolean(user && user.passwordHash && (await verifyPassword(body.password, String(user.passwordHash))));
+
+        // Fallback to configured Worker admin secrets so rotating secrets always works cleanly
+        if (!passwordValid) {
+          const envEmail = cleanSecret(this.env.ADMIN_EMAIL, 'ADMIN_EMAIL').toLowerCase();
+          const envPassword = cleanSecret(this.env.ADMIN_PASSWORD, 'ADMIN_PASSWORD');
+          if (envEmail && envPassword && normalizedEmail === envEmail && body.password === envPassword) {
+            const passwordHash = await hashPassword(envPassword);
+            const now = new Date();
+            const synced = await db.collection('users').findOneAndUpdate(
+              { email: envEmail },
+              {
+                $set: {
+                  name: this.env.ADMIN_NAME || 'Choyon Dhor',
+                  email: envEmail,
+                  passwordHash,
+                  role: 'admin',
+                  lastLoginAt: now,
+                  updatedAt: now
+                },
+                $setOnInsert: { createdAt: now }
+              },
+              { upsert: true, returnDocument: 'after' }
+            );
+            user = synced;
+            passwordValid = Boolean(user);
+          }
+        }
+
+        if (!user || !passwordValid) {
           throw new HttpError(401, 'Invalid email or password');
         }
 
