@@ -4,6 +4,7 @@ import { MongoClient, ObjectId, type Db, type Document } from 'mongodb';
 import { ZodError } from 'zod';
 import { initialSiteSettings, pages as defaultPages, content as defaultContent } from '../../../api/_lib/starter-data.js';
 import { extractTokenFromRequest, hashPassword, signToken, verifyPassword, verifyToken, type AuthPayload } from './auth';
+import { processChatMessage, type WorkersAiBinding } from './chatbot/chat';
 import {
   contactSchema,
   contentSchema,
@@ -16,6 +17,9 @@ import {
 
 export interface Env {
   MONGO_API: DurableObjectNamespace<MongoApiObject>;
+  AI?: WorkersAiBinding;
+  CHATBOT_MODEL?: string;
+  CHATBOT_ENABLED?: string;
   MONGODB_URI?: string;
   JWT_SECRET?: string;
   CLIENT_URL?: string;
@@ -820,6 +824,41 @@ export default {
     if (request.method === 'OPTIONS') {
       return emptyResponse(request, env, 204);
     }
+
+    const url = new URL(request.url);
+    const pathname = url.pathname.replace(/\/+$/, '') || '/';
+
+    // Handle Personal AI Portfolio Assistant directly in the Worker (no DB or Durable Object overhead)
+    if (pathname === '/api/chat') {
+      if (request.method.toUpperCase() !== 'POST') {
+        return jsonResponse(request, env, { success: false, answer: 'Method not allowed. Use POST /api/chat.', sources: [] }, 405);
+      }
+
+      const contentLength = Number(request.headers.get('content-length') || '0');
+      if (contentLength > 16_384) {
+        return jsonResponse(request, env, { success: false, answer: 'Request payload is too large.', sources: [] }, 413);
+      }
+
+      let rawBody: unknown;
+      try {
+        const text = await request.text();
+        if (text.length > 16_384) {
+          return jsonResponse(request, env, { success: false, answer: 'Request payload is too large.', sources: [] }, 413);
+        }
+        rawBody = text.trim() ? JSON.parse(text) : {};
+      } catch {
+        return jsonResponse(request, env, { success: false, answer: 'Invalid JSON request body.', sources: [] }, 400);
+      }
+
+      const clientIp = request.headers.get('cf-connecting-ip') || 'unknown';
+      const result = await processChatMessage(rawBody, env, clientIp);
+      const extraHeaders: Record<string, string> = { 'Cache-Control': 'no-store' };
+      if (result.retryAfterSec) {
+        extraHeaders['Retry-After'] = String(result.retryAfterSec);
+      }
+      return jsonResponse(request, env, result.body, result.status, extraHeaders);
+    }
+
     const id = env.MONGO_API.idFromName('primary-atlas-pool');
     const stub = env.MONGO_API.get(id);
     return stub.fetch(request);

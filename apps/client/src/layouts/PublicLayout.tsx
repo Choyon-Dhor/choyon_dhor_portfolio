@@ -3,6 +3,7 @@ import { Download, FlaskConical, FolderKanban, Home, Mail, Menu, TerminalSquare,
 import { useEffect, useMemo, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { BootSequence } from '../components/BootSequence';
+import { ChatbotWidget } from '../components/chatbot/ChatbotWidget';
 import { ExperienceDock } from '../components/ExperienceDock';
 import { Terminal } from '../components/Terminal';
 import { useExperience } from '../context/ExperienceContext';
@@ -144,6 +145,7 @@ export function PublicLayout() {
       {mobileNav.map(([to, label, Icon]) => <NavLink key={to} to={to} end={to === '/'}><Icon size={18} /><span>{label}</span></NavLink>)}
       <button type="button" onClick={openTerminal}><TerminalSquare size={18} /><span>Terminal</span></button>
     </div>
+    <ChatbotWidget />
     <Terminal />
   </div>;
 }

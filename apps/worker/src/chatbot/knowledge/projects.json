@@ -1,0 +1,128 @@
+{
+  "category": "projects",
+  "title": "Portfolio Projects",
+  "items": [
+    {
+      "id": "rooftop-rebels",
+      "title": "ROOFTOP REBELS",
+      "category": "Game Development",
+      "status": "Functional / Live",
+      "keywords": ["rooftop", "rebel", "rebels", "rooftop rebels", "game", "parkour", "cyberpunk", "2.5d", "opengl", "freeglut", "c++", "graphics", "controls", "mechanics", "drones", "anik"],
+      "summary": "ROOFTOP REBELS is a cyberpunk-inspired 2.5D rooftop parkour game developed by Choyon Dhor with teammate Anik Dey using C++, OpenGL, and FreeGLUT, where players navigate rooftop obstacles, escape security drones, and collect data fragments.",
+      "technologies": ["C++", "OpenGL", "FreeGLUT"],
+      "details": [
+        "Concept: Cyberpunk-inspired 2.5D rooftop parkour game built with teammate Anik Dey.",
+        "Gameplay Objective: Navigate challenging rooftop environments, avoid obstacles, escape security drones, and collect data fragments across missions.",
+        "Core Movement & Mechanics: Move left/right ([A / D] or [Left / Right Arrow]), Jump ([Space]), Slide under low overhead barriers while grounded ([S] or [Down Arrow]), Wall jump on designated neon green wall surfaces ([W] or [Up Arrow]).",
+        "Mission & Time Trial Controls: Open Mission Select ([M] or [Enter]), select/launch missions ([1 / 2 / 3] or Left Click), advance to next mission on Victory ([N]), Pause/Resume time trial ([P]), Restart mission from 00:00.00 ([R]), Exit ([Esc] or [Q]).",
+        "Audio Controls: Toggle mute ([V]), Music volume ([- / =]), SFX volume ([[ / ]]), Master volume ([9 / 0])."
+      ],
+      "links": [
+        { "label": "Live Demo", "url": "https://rooftop-rebel-web.vercel.app/" },
+        { "label": "GitHub Repository", "url": "https://github.com/Choyon-Dhor/Rooftop-Rebel" }
+      ]
+    },
+    {
+      "id": "handwritten-digit-recognition-cnn",
+      "title": "Deep Learning Handwritten Digit Recognition (CNN)",
+      "category": "Computer Vision & Deep Learning",
+      "status": "Deployed / Live",
+      "keywords": ["handwritten", "digit", "recognition", "mnist", "cnn", "pytorch", "gradio", "hugging face", "vision", "deep learning", "ai", "ml", "accuracy", "99.06"],
+      "summary": "A PyTorch Convolutional Neural Network (CNN) trained on the MNIST dataset achieving 99.06% test accuracy, integrated with an interactive Gradio drawing canvas and deployed live on Hugging Face Spaces.",
+      "technologies": ["Python", "PyTorch", "CNN", "Gradio", "Hugging Face Spaces", "Torchvision", "scikit-learn", "Matplotlib"],
+      "details": [
+        "Dataset: MNIST handwritten digits (0–9).",
+        "Verified Test Accuracy: 99.06% on MNIST.",
+        "Features: Confusion matrix evaluation, automated input normalization, real-time canvas drawing inference via Gradio.",
+        "Deployment: Live Hugging Face Space."
+      ],
+      "links": [
+        { "label": "Live Hugging Face Space", "url": "https://huggingface.co/spaces/ChoyonDhor/hand-written-digit-recognition" },
+        { "label": "GitHub Repository", "url": "https://github.com/Choyon-Dhor/handwritten-digit-recognition-cnn" }
+      ]
+    },
+    {
+      "id": "bytecode-virtual-machine",
+      "title": "Custom Bytecode Virtual Machine & Expression Evaluator",
+      "category": "Systems & Compilers",
+      "status": "Functional / Live",
+      "keywords": ["bytecode", "virtual machine", "vm", "parser", "ast", "stack", "disassembler", "opcodes", "python", "compiler", "systems"],
+      "summary": "A pure Python 3 stack-based bytecode virtual machine, recursive descent AST parser, and execution visualizer built with zero eval/exec dependencies.",
+      "technologies": ["Python 3", "Bytecode VM", "Stack Machine", "AST Parser", "Disassembler", "Next.js"],
+      "details": [
+        "Pipeline: Lexical tokenizer, recursive descent AST parser, bytecode compiler (18+ opcodes), and stack-based VM execution loop.",
+        "Safety: Built without Python eval() or exec().",
+        "Interactive visualizer displaying operand stack changes, instruction pointer steps, and disassembled bytecode."
+      ],
+      "links": [
+        { "label": "Live Interactive Demo", "url": "https://bytecode-virtual-machine-git-main-choyon-dhors-projects.vercel.app/" },
+        { "label": "GitHub Repository", "url": "https://github.com/Choyon-Dhor/Bytecode-Virtual-Machine" }
+      ]
+    },
+    {
+      "id": "cc-lab-compiler",
+      "title": "Metropolitan University Compiler Construction Engine",
+      "category": "Systems & Compilers",
+      "status": "Academic Functional",
+      "keywords": ["compiler", "flex", "bison", "lalr", "tac", "three-address code", "c", "ubuntu", "linux", "teambytebuilders", "systems"],
+      "summary": "An end-to-end native compiler front-end built in C with Flex and Bison (Choyon Dhor as Team Lead), performing lexical analysis, LALR parsing, AST construction, nested symbol table checking, and Three-Address Code (TAC) generation on Ubuntu Linux.",
+      "technologies": ["C", "Flex", "Bison (LALR)", "AST", "Three-Address Code", "Linux / Ubuntu", "Makefile"],
+      "details": [
+        "Role: Team Lead (Team Bytebuilders, Metropolitan University CSE).",
+        "Stages: Lexer (Flex) -> LALR Parser (Bison) -> AST -> Nested-scope semantic type checking -> Three-Address Code (TAC).",
+        "Environment: Native modular C on Ubuntu Linux."
+      ],
+      "links": [
+        { "label": "GitHub Repository", "url": "https://github.com/TeamBytebuilders/CC-Lab-Project-Team-Bytebuilders" },
+        { "label": "Team Lead Mirror", "url": "https://github.com/Choyon-Dhor/CC-Lab-Project-Team-Bytebuilders" }
+      ]
+    },
+    {
+      "id": "campusassist",
+      "title": "CampusAssist: Metropolitan University Learning Assistant",
+      "category": "Full-Stack Web Application",
+      "status": "Production / Live",
+      "keywords": ["campusassist", "campus", "assist", "full-stack", "web", "react", "node", "express", "postgresql", "tailwind", "netlify", "schedule"],
+      "summary": "A full-stack campus learning assistant web application for Metropolitan University students featuring class schedules, classroom finder, syllabus tracking, consultation hours, and exam routines.",
+      "technologies": ["React.js", "Node.js", "Express", "PostgreSQL", "Tailwind CSS", "Netlify"],
+      "details": [
+        "Architecture: Full-stack React frontend with Node.js/Express backend and PostgreSQL database.",
+        "Features: Role-based authentication, unified schedules, room finder, teacher consultation directories, and notice broadcasts."
+      ],
+      "links": [
+        { "label": "Live Web Portal", "url": "https://effortless-khapse-9143fb.netlify.app/login" },
+        { "label": "GitHub Repository", "url": "https://github.com/Choyon-Dhor/Campusassit" }
+      ]
+    },
+    {
+      "id": "context-aware-stlf",
+      "title": "Context-Aware and Disturbance-Informed Short-Term Load Forecasting",
+      "category": "Applied Research / AI & ML",
+      "status": "Ongoing Research · Conference Presented",
+      "keywords": ["research", "thesis", "stlf", "load forecasting", "power grid", "bangladesh", "electricity", "energy", "time series", "xgboost", "lightgbm", "catboost", "gru", "conference", "publication", "paper"],
+      "summary": "Choyon's ongoing undergraduate thesis research investigating how contextual features (weather, holidays, Ramadan, load shedding, recovery behavior) improve 1-hour short-term electricity load forecasting for the Bangladesh power grid.",
+      "technologies": ["Python", "XGBoost", "LightGBM", "CatBoost", "GRU"],
+      "details": [
+        "Status: Ongoing undergraduate thesis research; includes 1 published conference paper (full paper details will be added to the portfolio page soon).",
+        "Methodology: Chronological validation, contextual and disturbance-aware feature engineering, comparing boosting and hybrid models."
+      ],
+      "links": [
+        { "label": "Research Overview", "url": "https://choyon-dhor-portfolio.pages.dev/research/context-aware-stlf" }
+      ]
+    },
+    {
+      "id": "findora",
+      "title": "Findora",
+      "category": "Web Application",
+      "status": "In Development",
+      "keywords": ["findora", "lost", "found", "campus", "php", "mysql", "html", "css", "javascript", "working on", "current"],
+      "summary": "A campus lost-and-found web application in development focused on structured reporting, matching, and item recovery workflows.",
+      "technologies": ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
+      "details": [
+        "Status: In Development.",
+        "Goal: Replace scattered social media posts with structured campus lost-and-found workflows."
+      ],
+      "links": []
+    }
+  ]
+}

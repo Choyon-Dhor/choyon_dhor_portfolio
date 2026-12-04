@@ -1,0 +1,36 @@
+{
+  "category": "experience",
+  "title": "Experience, Leadership & Volunteering",
+  "keywords": ["experience", "work", "job", "internship", "employment", "leadership", "volunteer", "volunteering", "cultural secretary", "cse society", "fest", "yunet", "campus coordinator", "bdapps", "ambassador", "flood"],
+  "summary": "Choyon is an early-career CSE student currently seeking internships and junior engineering roles (no formal full-time corporate employment history is listed). He has genuine university leadership, campus coordination, and volunteer experience.",
+  "roles": [
+    {
+      "title": "Cultural Secretary",
+      "organization": "Metropolitan University CSE Society",
+      "period": "2024–2025",
+      "status": "Completed",
+      "summary": "Led 70+ volunteers and coordinated university-wide programs including MU CSE Fest 2025, a 5-day national technology festival with 3,000+ participants."
+    },
+    {
+      "title": "Campus Coordinator",
+      "organization": "Youth Upskill Network (YUNet)",
+      "period": "2026–Present",
+      "status": "Active",
+      "summary": "Coordinates student outreach, engagement, and skill-development initiatives."
+    },
+    {
+      "title": "Campus Ambassador",
+      "organization": "bdapps",
+      "period": "Active",
+      "status": "Active",
+      "summary": "Organizes awareness, outreach, and technical engagement activities for student innovation programs."
+    },
+    {
+      "title": "Disaster Response Volunteer",
+      "organization": "Metropolitan University Disaster Response Unit",
+      "period": "Completed",
+      "status": "Completed",
+      "summary": "Supported relief coordination and affected communities during major flooding in Sylhet, Bangladesh."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "category": "skills",
+  "title": "Technical Skills & Stack",
+  "keywords": ["skills", "stack", "tech", "technologies", "programming", "languages", "python", "javascript", "java", "c", "c++", "react", "node", "nodejs", "express", "mongodb", "sql", "postgresql", "pytorch", "scikit-learn", "cnn", "knn", "svm", "random forest", "xgboost", "machine learning", "deep learning", "html", "css", "opengl", "freeglut", "flex", "bison", "linux", "git", "learning"],
+  "summary": "Choyon's verified hands-on technical stack spans programming languages (Python, JavaScript, Java, C, C++), AI/ML (PyTorch, scikit-learn, CNN, KNN, SVM, Random Forest, XGBoost), full-stack web (React, Node.js, Express, HTML, CSS), databases (MongoDB, SQL, PostgreSQL), and systems/graphics tools (C/Flex/Bison, OpenGL, FreeGLUT, Linux, Git).",
+  "groups": [
+    {
+      "name": "Programming Languages (Hands-On)",
+      "items": ["Python", "JavaScript", "Java", "C", "C++"]
+    },
+    {
+      "name": "Machine Learning & AI (Hands-On)",
+      "items": ["Machine Learning", "Deep Learning", "scikit-learn", "PyTorch", "CNN", "KNN", "SVM", "Random Forest", "XGBoost"]
+    },
+    {
+      "name": "Frontend Development (Hands-On)",
+      "items": ["React", "HTML", "CSS", "JavaScript"]
+    },
+    {
+      "name": "Backend Development (Hands-On)",
+      "items": ["Node.js", "Express", "REST APIs"]
+    },
+    {
+      "name": "Databases (Hands-On)",
+      "items": ["MongoDB", "SQL", "PostgreSQL"]
+    },
+    {
+      "name": "Systems, Graphics & Tools (Hands-On)",
+      "items": ["Flex & Bison", "OpenGL", "FreeGLUT", "Linux / Ubuntu", "Git", "Makefile", "Gradio"]
+    },
+    {
+      "name": "Currently Learning & Exploring",
+      "items": ["Explainable AI (SHAP)", "LightGBM", "CatBoost", "Hybrid Time-Series Models", "TypeScript"]
+    }
+  ]
+}

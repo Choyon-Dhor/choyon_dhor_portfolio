@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "wrangler dev",
     "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsx --test src/chatbot/chat.test.ts",
     "build": "wrangler deploy --dry-run",
     "deploy": "wrangler deploy"
   },

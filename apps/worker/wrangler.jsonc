@@ -7,11 +7,16 @@
   "observability": {
     "enabled": true
   },
+  "ai": {
+    "binding": "AI"
+  },
   "vars": {
     "NODE_ENV": "production",
     "COOKIE_SECURE": "true",
     "CLIENT_URL": "https://choyon-dhor-portfolio.pages.dev",
-    "ADMIN_NAME": "Choyon Dhor"
+    "ADMIN_NAME": "Choyon Dhor",
+    "CHATBOT_MODEL": "@cf/meta/llama-3.2-3b-instruct",
+    "CHATBOT_ENABLED": "true"
   },
   "durable_objects": {
     "bindings": [
