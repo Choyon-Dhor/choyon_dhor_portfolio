@@ -13,16 +13,16 @@ Visitor Browser (Cloudflare Pages: choyon-dhor-portfolio.pages.dev)
         │  POST /api/chat  { message, history }
         ▼
 Cloudflare Worker (apps/worker/src/index.ts — handled BEFORE MongoApiObject)
-  ├── 1. Payload size check (<= 16 KB) & Zod validation (<= 500 chars, <= 4 history turns)
+  ├── 1. Payload size check (<= 16 KB) & Zod validation (<= 500 chars, <= 12 history turns accepted, last 4 trimmed for LLM)
   ├── 2. Per-isolate sliding-window rate limiter (15 req / 60 s per hashed IP)
-  ├── 3. Backend Prompt Injection Guard (blocks before AI call)
-  ├── 4. Private / Missing-Info Guard (blocks before AI call)
-  ├── 5. Explicit Off-Topic Guard (blocks before AI call)
-  ├── 6. Lightweight Keyword RAG Retrieval (apps/worker/src/chatbot/retrieval.ts)
+  ├── 3. Deterministic Intent Classifier (apps/worker/src/chatbot/intent.ts — 0 AI Neurons)
+  │        └── Blocks prompt injections, private/missing-info queries, and explicit off-topic requests
+  ├── 4. Per-isolate Single-Turn TTL Cache (5 min, max 50 entries — 0 AI Neurons on repeated clicks)
+  ├── 5. Context-Aware Multi-Entry Keyword RAG Retrieval (apps/worker/src/chatbot/retrieval.ts)
   │        └── Searches 8 local JSON files in apps/worker/src/chatbot/knowledge/
-  │        └── Threshold gate: if score < 3.5 -> fixed fallback (0 AI tokens used)
-  └── 7. Cloudflare Workers AI (env.AI.run(model, { messages, max_tokens: 280, temperature: 0.15 }))
-           └── Strict System Prompt + ONLY top 1–3 retrieved knowledge entries
+  │        └── Resolves follow-ups & synonyms; threshold gate (score < 3.5 -> fixed fallback, 0 AI Neurons)
+  └── 6. Cloudflare Workers AI (env.AI.run(model, { messages, max_tokens: 280, temperature: 0.15 }))
+           └── Strict System Prompt + compact recent history (<= 4 turns) + top 1–3 retrieved knowledge entries
 ```
 
 - **Zero external paid APIs** (no OpenAI, Gemini, Anthropic, or vector DBs).

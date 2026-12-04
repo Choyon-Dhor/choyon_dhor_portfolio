@@ -6,6 +6,7 @@ import experienceData from './knowledge/experience.json';
 import achievementsData from './knowledge/achievements.json';
 import interestsData from './knowledge/interests.json';
 import contactData from './knowledge/contact.json';
+import { classifyIntent, type ChatIntent } from './intent';
 import type { ChatHistoryItem } from './validation';
 
 export interface KnowledgeSource {
@@ -25,6 +26,7 @@ export interface RetrievalResult {
   sources: KnowledgeSource[];
   topScore: number;
   sufficient: boolean;
+  intent: ChatIntent;
 }
 
 export const RELEVANCE_THRESHOLD = 3.5;
@@ -35,7 +37,7 @@ const STOP_WORDS = new Set([
   'i', 'me', 'my', 'you', 'your', 'he', 'him', 'his', 'she', 'her', 'it', 'its', 'they', 'them', 'their',
   'what', 'which', 'who', 'whom', 'where', 'when', 'why', 'how', 'does', 'do', 'did', 'can', 'could', 'would', 'should', 'will',
   'to', 'of', 'in', 'on', 'at', 'for', 'from', 'with', 'about', 'by', 'as', 'into', 'or', 'and', 'but', 'if', 'so', 'that', 'this', 'these', 'those',
-  'tell', 'give', 'show', 'know', 'have', 'has', 'had', 'please', 'any', 'some', 'more', 'all'
+  'tell', 'give', 'show', 'know', 'have', 'has', 'had', 'please', 'any', 'some', 'more', 'all', 'else', 'other'
 ]);
 
 const SYNONYMS: Record<string, string[]> = {
@@ -75,12 +77,23 @@ const SYNONYMS: Record<string, string[]> = {
   published: ['publication', 'research', 'conference'],
   award: ['awards', 'achievements', 'scholarship'],
   awards: ['achievements', 'scholarship'],
+  scholarship: ['scholarships', 'achievements', 'merit'],
+  scholarships: ['achievements', 'merit', 'education'],
+  activity: ['activities', 'experience', 'leadership', 'volunteering', 'fest'],
+  activities: ['experience', 'leadership', 'volunteering', 'fest', 'yunet', 'bdapps'],
+  extracurricular: ['activities', 'experience', 'leadership', 'volunteering'],
+  event: ['events', 'fest', 'experience', 'leadership'],
+  events: ['fest', 'experience', 'leadership', 'cultural secretary'],
+  organized: ['events', 'fest', 'leadership', 'cultural secretary', 'experience'],
+  participated: ['activities', 'experience', 'volunteering', 'fest'],
+  outside: ['activities', 'extracurricular', 'experience', 'volunteering'],
+  role: ['experience', 'leadership', 'projects', 'team lead'],
   game: ['rooftop rebels', 'opengl', 'freeglut', 'c++'],
   parkour: ['rooftop rebels', 'game'],
   mnist: ['handwritten', 'digit', 'recognition', 'cnn']
 };
 
-const FOLLOW_UP_SIGNALS = /\b(it|its|that|this|those|they|them|the\s+project|objective|goal|technologies|tech|stack|used|link|links|github|demo|accuracy|details|more)\b/i;
+const FOLLOW_UP_SIGNALS = /\b(it|its|that|this|those|they|them|the\s+project|other\s+projects?|objective|goal|technologies|tech|stack|used|role|link|links|github|demo|accuracy|details|more|why|else|compare)\b/i;
 
 function buildKnowledgeBase(): KnowledgeEntry[] {
   const entries: KnowledgeEntry[] = [];
@@ -90,7 +103,7 @@ function buildKnowledgeBase(): KnowledgeEntry[] {
     title: profileData.title,
     type: 'profile',
     titleLower: profileData.title.toLowerCase(),
-    keywords: profileData.keywords,
+    keywords: [...profileData.keywords, 'background'],
     text: `${profileData.summary}\n${profileData.facts.map((f) => `- ${f}`).join('\n')}`
   });
 
@@ -99,7 +112,7 @@ function buildKnowledgeBase(): KnowledgeEntry[] {
     title: educationData.title,
     type: 'education',
     titleLower: educationData.title.toLowerCase(),
-    keywords: educationData.keywords,
+    keywords: [...educationData.keywords, 'background', 'december', '2026'],
     text: `${educationData.summary}\n${educationData.facts.map((f) => `- ${f}`).join('\n')}`
   });
 
@@ -108,23 +121,21 @@ function buildKnowledgeBase(): KnowledgeEntry[] {
     title: skillsData.title,
     type: 'skills',
     titleLower: skillsData.title.toLowerCase(),
-    keywords: skillsData.keywords,
+    keywords: [...skillsData.keywords, 'technical work'],
     text: `${skillsData.summary}\n${skillsData.groups.map((g) => `- ${g.name}: ${g.items.join(', ')}`).join('\n')}`
   });
 
-  // High-level projects overview entry for broad "tell me about his projects" queries
   entries.push({
     id: 'projects-overview',
     title: 'Portfolio Projects Overview',
     type: 'projects',
     titleLower: 'portfolio projects overview',
-    keywords: ['projects', 'project', 'built', 'portfolio', 'builds', 'ai/ml projects', 'working on', 'currently'],
+    keywords: ['projects', 'project', 'built', 'portfolio', 'builds', 'ai/ml projects', 'working on', 'currently', 'technical work', 'compare'],
     text: `Choyon Dhor's curated projects include:\n${projectsData.items
       .map((p) => `- ${p.title} (${p.category}, ${p.status}): ${p.summary} Technologies: ${p.technologies.join(', ')}.`)
       .join('\n')}`
   });
 
-  // Individual project entries for targeted retrieval
   for (const project of projectsData.items) {
     const linksText = project.links.length
       ? `\nLinks:\n${project.links.map((l) => `- ${l.label}: ${l.url}`).join('\n')}`
@@ -144,7 +155,7 @@ function buildKnowledgeBase(): KnowledgeEntry[] {
     title: experienceData.title,
     type: 'experience',
     titleLower: experienceData.title.toLowerCase(),
-    keywords: experienceData.keywords,
+    keywords: [...experienceData.keywords, 'activities', 'activity', 'extracurricular', 'events', 'organized', 'participated', 'outside academics', 'role', 'background'],
     text: `${experienceData.summary}\n${experienceData.roles
       .map((r) => `- ${r.title} at ${r.organization} (${r.period}, ${r.status}): ${r.summary}`)
       .join('\n')}`
@@ -155,7 +166,7 @@ function buildKnowledgeBase(): KnowledgeEntry[] {
     title: achievementsData.title,
     type: 'achievements',
     titleLower: achievementsData.title.toLowerCase(),
-    keywords: achievementsData.keywords,
+    keywords: [...achievementsData.keywords, 'activities', 'extracurricular', 'fest'],
     text: `${achievementsData.summary}\n${achievementsData.facts.map((f) => `- ${f}`).join('\n')}`
   });
 
@@ -204,34 +215,47 @@ export function tokenize(text: string): string[] {
   return Array.from(expanded);
 }
 
-function buildEffectiveQuery(message: string, history: ChatHistoryItem[]): string {
+function buildEffectiveQuery(message: string, history: ChatHistoryItem[], isShortFollowUp: boolean): string {
   const trimmed = message.trim();
-  const lastUserMessage = [...history].reverse().find((h) => h.role === 'user')?.content;
+  const recentUserMessages = history
+    .filter((h) => h.role === 'user')
+    .slice(-2)
+    .map((h) => h.content);
 
-  // Use ONLY the last user message (never assistant responses) to resolve pronoun follow-ups like "What tech did it use?"
-  if (lastUserMessage && FOLLOW_UP_SIGNALS.test(trimmed) && trimmed.split(/\s+/).length <= 12) {
-    return `${trimmed} ${lastUserMessage}`;
+  if (recentUserMessages.length === 0) return trimmed;
+
+  // Use ONLY prior visitor messages (never assistant replies) for contextual query expansion
+  if (isShortFollowUp || (FOLLOW_UP_SIGNALS.test(trimmed) && trimmed.split(/\s+/).length <= 14)) {
+    return `${trimmed} ${recentUserMessages.join(' ')}`;
   }
   return trimmed;
 }
 
-function scoreEntry(entry: KnowledgeEntry, rawQueryLower: string, tokens: string[]): number {
+function scoreEntry(
+  entry: KnowledgeEntry,
+  rawQueryLower: string,
+  tokens: string[],
+  preferredCategories: string[]
+): number {
   let score = 0;
   const normalizedTitle = normalizeText(entry.title);
 
-  // Direct project/section title match
   if (entry.type === 'project' && rawQueryLower.includes(entry.titleLower)) {
     score += 14;
   } else if (normalizedTitle.length >= 4 && rawQueryLower.includes(normalizedTitle)) {
     score += 8;
   }
 
-  // Category match
   if (rawQueryLower.includes(entry.type)) {
     score += 4;
   }
 
-  // Keyword matching (exact phrase, exact token, partial)
+  if (preferredCategories[0] === entry.type) {
+    score += 5;
+  } else if (preferredCategories.includes(entry.type)) {
+    score += 3;
+  }
+
   for (const kw of entry.keywords) {
     const kwNorm = normalizeText(kw);
     if (!kwNorm) continue;
@@ -244,14 +268,12 @@ function scoreEntry(entry: KnowledgeEntry, rawQueryLower: string, tokens: string
     }
   }
 
-  // Special boost for "who is choyon" / "about choyon"
-  if (entry.id === 'profile' && /\b(who\s+is|about|introduce|background)\b/i.test(rawQueryLower)) {
+  if (entry.id === 'profile' && /\b(who\s+is|about\s+(choyon(\s+dhor)?|him)\s*$|introduce|background|profile|bio)\b/i.test(rawQueryLower)) {
     score += 5;
   }
 
-  // Special boost for "projects" overview when visitor asks broadly about projects or AI/ML projects
-  if (entry.id === 'projects-overview' && /\b(projects?|built|working\s+on)\b/i.test(rawQueryLower)) {
-    score += 4;
+  if (entry.id === 'projects-overview' && /\b(projects?|built|working\s+on|other\s+projects?|compare)\b/i.test(rawQueryLower)) {
+    score += 5;
   }
 
   return score;
@@ -263,28 +285,31 @@ export function retrieveKnowledge(
   threshold = RELEVANCE_THRESHOLD,
   maxEntries = MAX_RETRIEVED_ENTRIES
 ): RetrievalResult {
-  const effectiveQuery = buildEffectiveQuery(message, history);
+  const classification = classifyIntent(message, history);
+  const effectiveQuery = buildEffectiveQuery(message, history, classification.isShortFollowUp);
   const rawQueryLower = normalizeText(effectiveQuery);
   const tokens = tokenize(effectiveQuery);
 
-  if (tokens.length === 0 && !/\b(choyon|who)\b/i.test(message)) {
-    return { entries: [], sources: [], topScore: 0, sufficient: false };
+  if (tokens.length === 0 && classification.preferredCategories.length === 0 && !/\b(choyon|who)\b/i.test(effectiveQuery)) {
+    return { entries: [], sources: [], topScore: 0, sufficient: false, intent: classification.intent };
   }
 
   const scored = KNOWLEDGE_BASE.map((entry) => ({
     entry,
-    score: scoreEntry(entry, rawQueryLower, tokens)
+    score: scoreEntry(entry, rawQueryLower, tokens, classification.preferredCategories)
   }))
     .filter((item) => item.score > 0)
     .sort((a, b) => b.score - a.score);
 
   const topScore = scored[0]?.score ?? 0;
   if (topScore < threshold) {
-    return { entries: [], sources: [], topScore, sufficient: false };
+    return { entries: [], sources: [], topScore, sufficient: false, intent: classification.intent };
   }
 
+  // Broad multi-entry queries (background, technical work, extracurricular activities) benefit from up to 3 distinct categories
+  const minSecondaryScore = Math.max(threshold * 0.55, topScore * 0.3);
   const selected = scored
-    .filter((item) => item.score >= Math.max(threshold * 0.6, topScore * 0.35))
+    .filter((item) => item.score >= minSecondaryScore)
     .slice(0, maxEntries)
     .map((item) => item.entry);
 
@@ -292,6 +317,7 @@ export function retrieveKnowledge(
     entries: selected,
     sources: selected.map(({ id, title, type }) => ({ id, title, type })),
     topScore,
-    sufficient: selected.length > 0
+    sufficient: selected.length > 0,
+    intent: classification.intent
   };
 }

@@ -41,9 +41,12 @@ export function ChatbotWidget() {
     };
 
     const history: ChatHistoryPayload[] = messages
-      .filter((m) => m.id !== 'welcome' && !m.isError)
+      .filter((m) => m.id !== 'welcome' && !m.isError && m.content.trim().length > 0)
       .slice(-4)
-      .map((m) => ({ role: m.role, content: m.content }));
+      .map((m) => ({
+        role: m.role,
+        content: m.content.trim().slice(0, 600)
+      }));
 
     setMessages((prev) => [...prev, userMsg]);
     setLoading(true);

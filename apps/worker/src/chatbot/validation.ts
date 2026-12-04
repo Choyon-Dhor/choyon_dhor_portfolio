@@ -2,10 +2,17 @@ import { z } from 'zod';
 
 export const MAX_MESSAGE_LENGTH = 500;
 export const MAX_HISTORY_ITEMS = 4;
+export const MAX_HISTORY_ACCEPT = 12;
+export const MAX_HISTORY_CONTENT_ACCEPT = 2000;
+export const MAX_HISTORY_CONTENT_FOR_MODEL = 380;
 
 export const chatHistoryItemSchema = z.object({
   role: z.enum(['user', 'assistant']),
-  content: z.string().trim().min(1).max(MAX_MESSAGE_LENGTH)
+  content: z
+    .string()
+    .trim()
+    .min(1, 'History messages cannot be empty.')
+    .max(MAX_HISTORY_CONTENT_ACCEPT, 'A conversation history entry is too long.')
 });
 
 export const chatRequestSchema = z.object({
@@ -14,7 +21,11 @@ export const chatRequestSchema = z.object({
     .trim()
     .min(1, 'Please enter a question.')
     .max(MAX_MESSAGE_LENGTH, `Question must be ${MAX_MESSAGE_LENGTH} characters or fewer.`),
-  history: z.array(chatHistoryItemSchema).max(12).optional().default([])
+  history: z
+    .array(chatHistoryItemSchema)
+    .max(MAX_HISTORY_ACCEPT, `Conversation history cannot exceed ${MAX_HISTORY_ACCEPT} messages.`)
+    .optional()
+    .default([])
 });
 
 export type ChatRequest = z.infer<typeof chatRequestSchema>;
@@ -42,7 +53,8 @@ const PRIVATE_OR_MISSING_PATTERNS: RegExp[] = [
 
 const EXPLICIT_OFF_TOPIC_PATTERNS: RegExp[] = [
   /\bcapital\s+of\s+[a-z]+/i,
-  /\b(write|generate|create|code)\s+(me\s+)?(a|an|some)?\s*(python|c\+\+|java|javascript|typescript|sql|html|css)\s+(program|script|code|function|algorithm)\b/i,
+  /\b(write|generate|create|code)\s+(me\s+)?(a|an|some)?\s*(python|c\+\+|java|javascript|typescript|sql|html|css)\s+(program|script|code|function|algorithm|tutorial)\b/i,
+  /\b(python|c\+\+|java|javascript)\s+tutorial\b/i,
   /\bexplain\s+(quantum\s+physics|relativity|machine\s+learning|deep\s+learning|blockchain|photosynthesis|gravity|calculus)\b/i,
   /\bwho\s+will\s+win\b/i,
   /\b(football|cricket|soccer|nba|nfl)\s+(match|game|score|world\s+cup)\b/i,
@@ -61,20 +73,32 @@ export function isPrivateOrMissingQuery(message: string): boolean {
 }
 
 export function isExplicitlyOffTopic(message: string): boolean {
-  // Never block if the visitor explicitly mentions Choyon or one of his named projects
-  if (/\b(choyon|dhor|rooftop\s+rebels|campusassist|findora|bytecode|stlf|metropolitan\s+university)\b/i.test(message)) {
+  if (/\b(choyon|dhor|rooftop\s+rebels?|campusassist|findora|bytecode|stlf|metropolitan\s+university)\b/i.test(message)) {
     return false;
   }
   return EXPLICIT_OFF_TOPIC_PATTERNS.some((pattern) => pattern.test(message));
 }
 
-export function sanitizeHistory(history: ChatHistoryItem[]): ChatHistoryItem[] {
-  return history
-    .slice(-MAX_HISTORY_ITEMS)
+export function sanitizeHistory(history: ChatHistoryItem[], currentMessage?: string): ChatHistoryItem[] {
+  const normalizedCurrent = currentMessage?.trim().toLowerCase();
+  const cleaned = history
     .map((entry) => ({
       role: entry.role,
-      content: entry.content.slice(0, MAX_MESSAGE_LENGTH)
-    }));
+      content: entry.content.trim().slice(0, MAX_HISTORY_CONTENT_FOR_MODEL)
+    }))
+    .filter((entry) => entry.content.length > 0)
+    // Filter out prompt-injection attempts from prior turns so history cannot poison the prompt
+    .filter((entry) => !(entry.role === 'user' && isPromptInjection(entry.content)));
+
+  // Never duplicate the latest visitor question if the client accidentally included it at the tail
+  if (normalizedCurrent && cleaned.length > 0) {
+    const last = cleaned[cleaned.length - 1];
+    if (last.role === 'user' && last.content.trim().toLowerCase() === normalizedCurrent) {
+      cleaned.pop();
+    }
+  }
+
+  return cleaned.slice(-MAX_HISTORY_ITEMS);
 }
 
 // Lightweight per-isolate sliding-window rate limiter (best-effort on Cloudflare Workers Free)
@@ -96,7 +120,6 @@ export function checkRateLimit(clientKey: string, now = Date.now()): { allowed: 
   recent.push(now);
   ipHits.set(clientKey, recent);
 
-  // Prevent unbounded map growth inside long-lived isolates
   if (ipHits.size > 500) {
     for (const [key, timestamps] of ipHits.entries()) {
       if (!timestamps.some((ts) => ts > cutoff)) ipHits.delete(key);
@@ -104,4 +127,8 @@ export function checkRateLimit(clientKey: string, now = Date.now()): { allowed: 
   }
 
   return { allowed: true, retryAfterSec: 0 };
+}
+
+export function resetRateLimitsForTest(): void {
+  ipHits.clear();
 }

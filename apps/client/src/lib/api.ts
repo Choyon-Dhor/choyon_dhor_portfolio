@@ -81,6 +81,6 @@ api.interceptors.response.use(
     if (error.response?.status === 401) {
       setAuthToken(null);
     }
-    return Promise.reject(new Error(error.response?.data?.message || error.message || 'Request failed'));
+    return Promise.reject(new Error(error.response?.data?.message || error.response?.data?.answer || error.message || 'Request failed'));
   }
 );
