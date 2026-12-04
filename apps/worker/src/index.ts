@@ -164,14 +164,16 @@ export class MongoApiObject extends DurableObject<Env> {
   private db: Db | null = null;
   private connecting: Promise<Db | null> | null = null;
   private seeded = false;
+  private lastDbError: string | null = null;
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
   }
 
   private async getDb(): Promise<Db | null> {
-    const uri = (this.env.MONGODB_URI || '').trim();
+    const uri = (this.env.MONGODB_URI || '').trim().replace(/^["']|["']$/g, '');
     if (!uri || (!uri.startsWith('mongodb://') && !uri.startsWith('mongodb+srv://')) || uri.includes('YOUR_DB_USER')) {
+      this.lastDbError = !uri ? 'MONGODB_URI is empty' : 'MONGODB_URI does not start with mongodb:// or mongodb+srv://';
       return null;
     }
 
@@ -183,22 +185,29 @@ export class MongoApiObject extends DurableObject<Env> {
       this.connecting = (async () => {
         try {
           const client = new MongoClient(uri, {
-            maxPoolSize: 5,
+            maxPoolSize: 2,
             minPoolSize: 0,
-            serverSelectionTimeoutMS: 5000,
-            connectTimeoutMS: 5000,
-            socketTimeoutMS: 15000
+            serverSelectionTimeoutMS: 4000,
+            connectTimeoutMS: 4000,
+            socketTimeoutMS: 15000,
+            heartbeatFrequencyMS: 30000,
+            minHeartbeatFrequencyMS: 5000,
+            retryReads: false
           });
           await client.connect();
           this.client = client;
           this.db = client.db();
+          this.lastDbError = null;
           if (!this.seeded) {
             await this.ensureInitialDataSafe(this.db);
             this.seeded = true;
           }
           return this.db;
         } catch (err) {
-          console.error('[MongoApiObject] Connection error:', err);
+          const raw = err instanceof Error ? `${err.name}: ${err.message}` : String(err);
+          // Redact any credentials if present in an error message
+          this.lastDbError = raw.replace(/mongodb(\+srv)?:\/\/[^@\s]+@/gi, 'mongodb$1://***:***@');
+          console.error('[MongoApiObject] Connection error:', this.lastDbError);
           this.client = null;
           this.db = null;
           return null;
@@ -309,6 +318,7 @@ export class MongoApiObject extends DurableObject<Env> {
           status: 'ok',
           service: 'choyon-nexus-worker-api',
           database: dbStatus,
+          ...(dbStatus !== 'connected' && this.lastDbError ? { databaseError: this.lastDbError } : {}),
           timestamp: new Date().toISOString()
         });
       }
