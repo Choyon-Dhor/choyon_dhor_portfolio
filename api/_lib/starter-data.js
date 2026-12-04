@@ -1,6 +1,6 @@
 export const initialSiteSettings = {
   "key": "primary",
-  "siteName": "CHOYON//NEXUS",
+  "siteName": "CHOYON DHOR",
   "tagline": "COMPUTER SCIENCE & ENGINEERING",
   "heroTitle": "Choyon Dhor",
   "heroSubtitle": "AI/ML & Software Developer",

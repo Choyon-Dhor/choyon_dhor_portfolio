@@ -49,7 +49,7 @@ export function DataHighwayGame({
   missions = [],
   obstacleLabels = ['Latency Spike', 'Memory Leak', 'Drop Wall'],
   rewardLabels = ['Shield Cell', 'Cache Boost'],
-  vehicleLabel = 'Nexus Runner',
+  vehicleLabel = 'Portfolio Runner',
   baseSpeed = 4,
   difficulty = 'normal',
   mobileSimplifiedMode = false

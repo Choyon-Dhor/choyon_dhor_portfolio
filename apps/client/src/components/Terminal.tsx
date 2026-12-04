@@ -25,7 +25,7 @@ export function Terminal() {
   const [commandTrail, setCommandTrail] = useState<string[]>([]);
   const [trailIndex, setTrailIndex] = useState<number | null>(null);
 
-  const prompt = useMemo(() => `${settings.heroTitle.toLowerCase().replace(/\s+/g, '-')}@nexus:~$`, [settings.heroTitle]);
+  const prompt = useMemo(() => `${settings.heroTitle.toLowerCase().replace(/\s+/g, '-')}@portfolio:~$`, [settings.heroTitle]);
   const featuredResearch = byType('research').find((item) => item.featured) ?? byType('research')[0];
   const featuredPublication = byType('publication').find((item) => item.featured) ?? byType('publication')[0];
   const futureMission = byType('timeline').slice(0, 3).map((item) => item.title).join(' -> ');
@@ -80,12 +80,12 @@ export function Terminal() {
 
     if (normalized === 'theme') {
       const nextTheme = cycleTheme();
-      pushHistory(command, [`Theme switched to ${nextTheme === 'nexus' ? 'Nexus Laboratory' : 'Violet Archive'}.`]);
+      pushHistory(command, [`Theme switched to ${nextTheme === 'nexus' ? 'Midnight Cyan' : 'Violet'}.`]);
       return;
     }
 
     if (normalized === 'motion') {
-      pushHistory(command, [`Motion profile is currently set to ${motionIntensity}. Change it from the Nexus Control Dock.`]);
+      pushHistory(command, [`Motion profile is currently set to ${motionIntensity}. Change it from Site Controls.`]);
       return;
     }
 
@@ -197,7 +197,7 @@ export function Terminal() {
     <button className="terminal-trigger" onClick={openTerminal} aria-label="Open terminal"><TerminalIcon size={18} /><span>CTRL K</span></button>
     {terminalOpen && <div className="terminal-overlay" onMouseDown={(event) => { if (event.target === event.currentTarget) closeTerminal(); }}>
       <div className="terminal-window">
-        <div className="terminal-title"><span><i /> <i /> <i /></span><b>NEXUS TERMINAL</b><button onClick={closeTerminal}><X size={18} /></button></div>
+        <div className="terminal-title"><span><i /> <i /> <i /></span><b>PORTFOLIO TERMINAL</b><button onClick={closeTerminal}><X size={18} /></button></div>
         <div className="terminal-body" onClick={() => inputRef.current?.focus()}>
           <p className="terminal-greeting">{settings.terminalGreeting}</p>
           {history.map((line, index) => <p key={`${line}-${index}`} className={line.startsWith(prompt) ? 'command-line' : ''}>{line}</p>)}

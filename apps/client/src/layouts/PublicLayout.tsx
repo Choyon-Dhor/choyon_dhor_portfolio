@@ -90,7 +90,7 @@ export function PublicLayout() {
     <div className="ambient-grid" />
     <BootSequence />
     <header className="topbar topbar--refined">
-      <NavLink to="/" className="brand"><span>N//</span><div><b>{settings.siteName}</b><small>{settings.heroSubtitle || settings.tagline}</small></div></NavLink>
+      <NavLink to="/" className="brand"><span>CD</span><div><b>{settings.siteName}</b><small>{settings.heroSubtitle || settings.tagline}</small></div></NavLink>
       <nav className={menuOpen ? 'main-nav open' : 'main-nav'} aria-label="Main navigation">
         {nav.map(([to, label]) => <NavLink key={to} to={to} end={to === '/'} onClick={() => setMenuOpen(false)}>{label}</NavLink>)}
         {drawerExtraNav.map(([to, label]) => <NavLink key={to} to={to} className="mobile-drawer-only" onClick={() => setMenuOpen(false)}>{label}</NavLink>)}

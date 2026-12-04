@@ -22,7 +22,7 @@ const LeadershipPage = lazy(() => import('./pages/public/LeadershipPage').then((
 const ResearchHubPage = lazy(() => import('./pages/public/ResearchHubPage').then((m) => ({ default: m.ResearchHubPage })));
 
 function RouteFallback() {
-  return <div className="route-fallback"><span>N//</span><p>LOADING MODULE...</p></div>;
+  return <div className="route-fallback"><span>CD</span><p>LOADING...</p></div>;
 }
 
 export default function App() {

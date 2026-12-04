@@ -249,6 +249,11 @@ export class MongoApiObject extends DurableObject<Env> {
       const settingsCol = db.collection('sitesettings');
       if ((await settingsCol.countDocuments()) === 0) {
         await settingsCol.insertOne({ ...initialSiteSettings, createdAt: new Date(), updatedAt: new Date() });
+      } else {
+        await settingsCol.updateOne(
+          { key: 'primary', siteName: 'CHOYON//NEXUS' },
+          { $set: { siteName: 'CHOYON DHOR', updatedAt: new Date() } }
+        );
       }
 
       const pagesCol = db.collection('pages');
@@ -530,7 +535,7 @@ export class MongoApiObject extends DurableObject<Env> {
           createdAt: now,
           updatedAt: now
         });
-        return jsonResponse(request, this.env, { id: result.insertedId.toString(), message: 'Transmission received successfully.' }, 201);
+        return jsonResponse(request, this.env, { id: result.insertedId.toString(), message: 'Message received successfully.' }, 201);
       }
 
       // Admin routes (all require auth + live DB)

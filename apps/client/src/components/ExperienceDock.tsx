@@ -58,7 +58,7 @@ export function ExperienceDock() {
 
   const motionLabel = motionIntensity === 'off' ? 'Off' : motionIntensity === 'minimal' ? 'Minimal' : 'Full';
   const effectsLabel = lowPerformance ? 'Reduced' : 'Full';
-  const themeLabel = themeMode === 'nexus' ? 'Nexus' : 'Violet';
+  const themeLabel = themeMode === 'nexus' ? 'Midnight' : 'Violet';
 
   return (
     <div className={`experience-dock-shell${open ? ' is-open' : ''}`}>
@@ -68,14 +68,14 @@ export function ExperienceDock() {
         className="experience-dock-toggle-button"
         aria-controls={DOCK_PANEL_ID}
         aria-expanded={open}
-        aria-label={open ? 'Collapse Nexus Controls' : 'Open Nexus Controls'}
+        aria-label={open ? 'Collapse Site Controls' : 'Open Site Controls'}
         onClick={() => setOpen((current) => !current)}
       >
         <span className="experience-dock-toggle__status" aria-hidden="true" />
         <SlidersHorizontal size={18} />
         <span className="experience-dock-toggle__meta">
           <strong>{progress}%</strong>
-          <small>NEXUS CTRL</small>
+          <small>CONTROLS</small>
         </span>
         <span className="experience-dock-toggle__chip">Online</span>
       </button>
@@ -85,7 +85,7 @@ export function ExperienceDock() {
           <motion.button
             type="button"
             className="experience-dock-backdrop"
-            aria-label="Close Nexus Controls"
+            aria-label="Close Site Controls"
             initial={reducedMotion ? false : { opacity: 0 }}
             animate={reducedMotion ? {} : { opacity: 1 }}
             exit={reducedMotion ? {} : { opacity: 0 }}
@@ -97,7 +97,7 @@ export function ExperienceDock() {
             ref={panelRef}
             className="experience-dock-panel"
             role="region"
-            aria-label="Nexus Control Dock"
+            aria-label="Site Controls"
             initial={reducedMotion ? false : { opacity: 0, scale: 0.96, y: 14 }}
             animate={reducedMotion ? {} : { opacity: 1, scale: 1, y: 0 }}
             exit={reducedMotion ? {} : { opacity: 0, scale: 0.97, y: 12 }}
@@ -106,17 +106,17 @@ export function ExperienceDock() {
             <div className="experience-dock-panel__handle" aria-hidden="true" />
             <div className="experience-dock-panel__header">
               <div>
-                <span>CONTROL DOCK</span>
-                <strong>NEXUS Controls</strong>
+                <span>DISPLAY PREFERENCES</span>
+                <strong>Site Controls</strong>
               </div>
-              <button type="button" className="experience-dock-panel__close" aria-label="Minimize Nexus Controls" onClick={() => setOpen(false)}>
+              <button type="button" className="experience-dock-panel__close" aria-label="Minimize Site Controls" onClick={() => setOpen(false)}>
                 <X size={18} />
               </button>
             </div>
 
             <div className="experience-dock__progress">
               <div>
-                <span>NEXUS EXPLORED</span>
+                <span>SITE EXPLORED</span>
                 <strong>{progress}%</strong>
               </div>
               <div className="experience-dock__bar"><span style={{ width: `${progress}%` }} /></div>

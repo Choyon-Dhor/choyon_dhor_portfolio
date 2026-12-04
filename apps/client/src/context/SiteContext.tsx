@@ -35,12 +35,22 @@ export function SiteProvider({ children }: { children: ReactNode }) {
           if (!mergedSettings.profileImage && baseData.settings.profileImage) {
             mergedSettings.profileImage = baseData.settings.profileImage;
           }
+          if (!mergedSettings.siteName || mergedSettings.siteName === 'CHOYON//NEXUS') {
+            mergedSettings.siteName = 'CHOYON DHOR';
+          }
           baseData = {
             ...baseData,
             settings: mergedSettings
           };
         }
       } catch {}
+
+      if (baseData.settings?.siteName === 'CHOYON//NEXUS') {
+        baseData = {
+          ...baseData,
+          settings: { ...baseData.settings, siteName: 'CHOYON DHOR' }
+        };
+      }
 
       return baseData;
     },
@@ -65,7 +75,7 @@ export function useSite() {
 }
 
 function LoadingScreen() {
-  return <div className="boot-screen"><div className="boot-mark">N//</div><p>INITIALIZING RESEARCH NEXUS...</p><div className="boot-line"><span /></div></div>;
+  return <div className="boot-screen"><div className="boot-mark">CD</div><p>LOADING PORTFOLIO...</p><div className="boot-line"><span /></div></div>;
 }
 
 function ErrorScreen({ message }: { message: string }) {

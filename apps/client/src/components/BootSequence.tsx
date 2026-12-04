@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useExperience } from '../context/ExperienceContext';
 
 const lines = [
-  'INITIALIZING CHOYON//NEXUS...',
+  'INITIALIZING PORTFOLIO...',
   'Loading Profile & Technical Stack...',
   'Connecting Projects & Applied Research...',
   'Preparing Portfolio Workspace...',
@@ -30,7 +30,7 @@ export function BootSequence() {
         >
           <div className="boot-overlay__scan" />
           <div className="boot-overlay__panel">
-            <span className="boot-overlay__brand">N//</span>
+            <span className="boot-overlay__brand">CD</span>
             <div className="boot-sequence">
               {lines.map((line, index) => (
                 <motion.p
