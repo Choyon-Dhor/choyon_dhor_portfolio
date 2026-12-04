@@ -19,6 +19,9 @@ export function AboutPage() {
     setPortraitFailed(false);
   }, [portraitSrc]);
 
+  const hasResumeAsset = Boolean(settings.resumeUrl && settings.resumeUrl.trim());
+  const isDataResume = Boolean(settings.resumeUrl?.startsWith('data:'));
+
   return <>
     <PageHeader page={page('about')} fallbackTitle="About Choyon Dhor" />
     <section className="container section first-section about-grid">
@@ -28,7 +31,7 @@ export function AboutPage() {
             <img
               src={portraitSrc}
               alt={settings.profileImageAlt || `${settings.heroTitle} portrait`}
-              style={{ objectPosition: `${settings.profileImageFocalX ?? 50}% ${settings.profileImageFocalY ?? 18}%` }}
+              style={{ objectPosition: `${settings.profileImageFocalX ?? 50}% ${settings.profileImageFocalY ?? 15}%` }}
               onError={() => setPortraitFailed(true)}
             />
           ) : (
@@ -39,8 +42,22 @@ export function AboutPage() {
           <span className="eyebrow">PROFILE</span>
           <h2>{settings.heroTitle}</h2>
           <p>{settings.heroSubtitle || 'AI/ML & Software Developer'}</p>
+          <div className="about-portrait-badges">
+            <span>B.Sc. CSE · CGPA 3.99</span>
+            <span>Metropolitan University</span>
+          </div>
           {settings.profileImageCaption && <small>{settings.profileImageCaption}</small>}
-          {settings.resumeUrl && <a className="button primary" href={settings.resumeUrl} target="_blank" rel="noreferrer"><Download size={16} /> Download CV</a>}
+          {hasResumeAsset && (
+            <a
+              className="button primary about-portrait-cta"
+              href={settings.resumeUrl}
+              target={isDataResume ? undefined : '_blank'}
+              rel={isDataResume ? undefined : 'noreferrer'}
+              download={isDataResume ? 'Choyon_Dhor_CV.pdf' : undefined}
+            >
+              <Download size={16} /> Download CV
+            </a>
+          )}
         </div>
       </GlassCard>
       <div className="about-story-stack">
